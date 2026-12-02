@@ -25,7 +25,7 @@
 
 /* Case study composition matching the supplied project-page reference. */
 .project-visual.real-project{aspect-ratio:3/2;height:auto;min-height:0}
-.many-more{text-align:center;font-size:15px;color:var(--muted);margin:34px 20px 0}
+.many-more{text-align:center;font-size:15px;color:var(--muted);margin:0 20px;align-self:center}
 .case-layout{max-width:1250px;margin:75px auto 0;display:grid;grid-template-columns:170px minmax(0,760px);gap:50px;padding:0 28px}
 .case-sidebar{align-self:start;position:sticky;top:30px}.case-sidebar nav{display:flex;flex-direction:column;gap:12px;font-size:12px;color:var(--muted)}.case-sidebar nav>a:first-child{margin-bottom:5px;color:var(--muted)}
 .case-main{min-width:0}.case-main h1{font-size:clamp(28px,3vw,38px);font-weight:500;letter-spacing:-1.2px;line-height:1.13;margin:12px 0 20px}.case-main .case-eyebrow{font-size:11px;letter-spacing:.7px;color:var(--muted)}
