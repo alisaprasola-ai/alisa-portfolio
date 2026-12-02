@@ -317,3 +317,6 @@ a.project-link[href="projects/akc.html"] .project-visual,
 a.project-link[href="projects/pmeos.html"] .project-visual {
   background: #f5f7f9 !important;
 }
+
+/* Project card metadata: title and year share one row; text-only cards have no empty preview slot. */
+.project-info h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
