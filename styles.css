@@ -330,3 +330,15 @@ a.project-link[href="projects/akc.html"] .project-visual,
 a.project-link[href="projects/pmeos.html"] .project-visual {
   background: #f5f7f9 !important;
 }
+
+/* Reliable company marks in the experience list; no external logo files required. */
+.experience article{align-items:flex-start}
+.experience .company-mark{display:flex;flex:0 0 48px;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #e2e6eb;border-radius:12px;background:#fff;color:#25344a;font-size:13px;font-weight:600;letter-spacing:-.04em}
+.experience .experience-details{flex:1;min-width:0}
+.experience article>span:last-child{font-size:12px;line-height:1.5;text-align:right;max-width:130px;flex-shrink:0}
+@media(max-width:850px){
+.experience article{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:8px}
+.experience .company-mark{grid-column:1;grid-row:1}
+.experience .experience-details{grid-column:2;grid-row:1}
+.experience article>span:last-child{grid-column:2;grid-row:2;text-align:left;max-width:none}
+}
