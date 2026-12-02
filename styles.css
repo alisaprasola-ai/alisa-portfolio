@@ -322,12 +322,12 @@ a.button:hover{background:#13293c;color:#fff;text-decoration:none}
 }
 
 /* AKC and PMEОS are text-only cards: hide any stale preview images. */
-a.project-link[href="projects/akc.html"] .project-visual img,
-a.project-link[href="projects/pmeos.html"] .project-visual img {
+a.project-link[href$="akc.html"] .project-visual img,
+a.project-link[href$="pmeos.html"] .project-visual img {
   display: none !important;
 }
-a.project-link[href="projects/akc.html"] .project-visual,
-a.project-link[href="projects/pmeos.html"] .project-visual {
+a.project-link[href$="akc.html"] .project-visual,
+a.project-link[href$="pmeos.html"] .project-visual {
   background: #f5f7f9 !important;
 }
 
