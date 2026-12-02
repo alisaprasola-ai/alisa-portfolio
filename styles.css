@@ -296,9 +296,9 @@ a.button:hover{background:#13293c;color:#fff;text-decoration:none}
   .about-copy .tool-lettermark{font-size:23px}
 }
 
-/* Align tool artwork and labels with the card's text grid. */
-.about-copy .tool-app{align-items:flex-start;text-align:left;height:100%}
-.about-copy .tool-app-label{display:block;min-height:2.8em}
+/* Center each tool icon and its label within its grid cell. */
+.about-copy .tool-app{align-items:center;text-align:center;height:100%}
+.about-copy .tool-app-label{display:block;min-height:2.8em;text-align:center}
 .about-copy .tools-app-grid{align-items:start}
 
 .experience article>div{flex:1;min-width:0}
