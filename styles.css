@@ -296,8 +296,8 @@ a.button:hover{background:#13293c;color:#fff;text-decoration:none}
   .about-copy .tool-lettermark{font-size:23px}
 }
 
-/* Align tool artwork and labels with the card's text grid. */
-.about-copy .tool-app{align-items:flex-start;text-align:left;height:100%}
+/* Center each tool label directly beneath its icon. */
+.about-copy .tool-app{align-items:center;text-align:center;height:100%}
 .about-copy .tool-app-label{display:block;min-height:2.8em}
 .about-copy .tools-app-grid{align-items:start}
 
