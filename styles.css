@@ -320,3 +320,7 @@ a.project-link[href="projects/pmeos.html"] .project-visual {
 
 /* Project card metadata: title and year share one row; text-only cards have no empty preview slot. */
 .project-info h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+
+
+/* Text-only project cards should size to their content, not stretch to image-card row height. */
+.project-card.project-text-only{align-self:start}
