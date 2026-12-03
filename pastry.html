@@ -43,11 +43,26 @@ body.pastry-page{background:#f1f0ed;color:#393329}
 @media(min-width:701px) and (max-width:900px){.journal-spread{min-height:550px;aspect-ratio:auto}.journal-photo img{max-height:290px}.journal-mast,.right-mast{min-height:104px}.journal-leaf{padding-inline:24px}}
 @media(max-width:700px){.pastry-main{padding:22px 12px 55px}.pastry-main>h1{margin-top:28px}.pastry-sub{margin-bottom:26px}.book-cover{padding:5px 6px 8px}.journal-spread{grid-template-columns:1fr;aspect-ratio:auto;min-height:0}.journal-leaf{padding:24px 24px 58px}.journal-mast{min-height:0}.journal-mast h2{font-size:30px}.journal-copy p{font-size:16px}.journal-ornament{display:none}.right-leaf{border-top:1px solid #cbbda4}.right-mast{min-height:0;padding:12px 0}.journal-photo{margin-top:18px}.journal-photo img{max-width:100%;max-height:420px}.page-foot{left:24px;right:24px;bottom:8px}.journal-count{margin-top:20px}.flip-sheet{display:none}}
 @media(prefers-reduced-motion:reduce){.flip-sheet,.journal-spread.mobile-turn{animation:none}.page-turn svg{transition:none}}
+
+.left-leaf .page-foot{justify-content:flex-end}.right-leaf .page-foot{justify-content:flex-start}
+#leftPage,#rightPage{cursor:pointer;touch-action:pan-y}
+#leftPage[aria-disabled=true],#rightPage[aria-disabled=true]{cursor:default}
+#leftPage:focus-visible,#rightPage:focus-visible{outline:2px solid #826d50;outline-offset:-5px}
+.journal-spread{perspective:1800px;perspective-origin:50% 50%;isolation:auto}
+.flip-sheet{will-change:transform;transform-style:preserve-3d}
+.flip-sheet.forward,.flip-sheet.backward{animation:none}
+.flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.25px)}
+.flip-face.reverse{transform:rotateY(180deg) translateZ(.25px)}
+.flip-face::after{background:linear-gradient(90deg,#34261930,transparent 35%,transparent 75%,#34261912)}
+.turn-shadow{position:absolute;top:0;bottom:0;width:50%;z-index:8;pointer-events:none;opacity:0}
+.turn-shadow.forward{left:0;background:linear-gradient(90deg,transparent 15%,#40301d55)}
+.turn-shadow.backward{right:0;background:linear-gradient(270deg,transparent 15%,#40301d55)}
+@media(max-width:700px){.journal-spread.mobile-turn{animation:none}.journal-leaf{transform-origin:center left}}
 </style></head>
 <body class="pastry-page"><main class="pastry-main"><a href="index.html#about" class="back-link">← Back to About me</a><h1>My Pastry Journal.</h1><p class="pastry-sub">A little collection of sweet creations.</p>
 <div class="book-cover"><article class="journal-spread" id="spread" aria-label="Open pastry journal">
-<section class="journal-leaf left-leaf" id="leftPage"><div class="journal-mast"><span class="journal-kicker">Alisa<br>Prasol<br>·<br>Pastry</span><h2 id="dessert"></h2></div><div class="journal-copy"><span class="journal-label" id="entry"></span><p id="description"></p></div><svg class="journal-ornament" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M50 84C47 59 52 41 70 17M50 66C30 68 22 54 22 44C36 44 47 50 50 66ZM52 53C70 53 79 41 78 31C65 33 57 40 52 53ZM59 37C46 36 40 24 44 13C56 17 61 26 59 37ZM67 23C66 12 75 6 84 8C83 18 77 23 67 23Z"/><path d="M31 89h38"/></svg><footer class="page-foot"><button class="page-turn prev" id="prev" type="button" aria-label="Previous dessert"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 8H2m6-6L2 8l6 6"/></svg>Previous</button><span id="leftNumber"></span></footer></section>
-<section class="journal-leaf right-leaf" id="rightPage"><div class="right-mast"><span>From my<br>kitchen</span><span>Sweet<br>creations</span><span>Personal<br>journal</span></div><figure class="journal-photo"><img id="photo" alt=""></figure><footer class="page-foot"><span id="rightNumber"></span><button class="page-turn next" id="next" type="button" aria-label="Next dessert">Next<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8h21m-6-6 6 6-6 6"/></svg></button></footer></section></article></div>
+<section class="journal-leaf left-leaf" id="leftPage" tabindex="0" aria-label="Previous dessert"><div class="journal-mast"><span class="journal-kicker">Alisa<br>Prasol<br>·<br>Pastry</span><h2 id="dessert"></h2></div><div class="journal-copy"><span class="journal-label" id="entry"></span><p id="description"></p></div><svg class="journal-ornament" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M50 84C47 59 52 41 70 17M50 66C30 68 22 54 22 44C36 44 47 50 50 66ZM52 53C70 53 79 41 78 31C65 33 57 40 52 53ZM59 37C46 36 40 24 44 13C56 17 61 26 59 37ZM67 23C66 12 75 6 84 8C83 18 77 23 67 23Z"/><path d="M31 89h38"/></svg><footer class="page-foot"><span id="leftNumber"></span></footer></section>
+<section class="journal-leaf right-leaf" id="rightPage" tabindex="0" aria-label="Next dessert"><div class="right-mast"><span>From my<br>kitchen</span><span>Sweet<br>creations</span><span>Personal<br>journal</span></div><figure class="journal-photo"><img id="photo" alt=""></figure><footer class="page-foot"><span id="rightNumber"></span></footer></section></article></div>
 <p class="journal-count" id="count" aria-live="polite"></p></main>
 <script>
 const desserts=[["0293","Chocolate brownies","Rich, dark chocolate squares with a delicate crackly top."],["1075","Chocolate swirl pastries","Layers of chocolate and pale dough, rolled into a striking swirl."],["1353","Layered celebration cake","Chocolate-colored sponge layers, generous cream and a decorated top."],["1396","Chocolate pastries","Small chocolate-topped pastries with delicate layers and a soft filling."],["1691","Cocoa-dusted dessert","A cocoa-covered dessert with a playful swan decoration."],["2076","Powdered sugar pastry","Golden, delicate pastry layers finished with a generous dusting of sugar."],["2916","Plated chocolate dessert","A carefully composed dessert with contrasting layers and a chocolate garnish."],["3655","Sweet rolls","Golden spirals baked together in a rectangular dish."],["3745","Braided chocolate bread","A beautifully twisted loaf with dark chocolate ribbons running through its golden layers."],["4090","Decorated gingerbread","Playful festive cookies with little details drawn in white icing."],["4706","Decorated madeleines","Shell-shaped cakes with chocolate and colorful floral decorations."],["6463","Chocolate layered dessert","A chocolate shell reveals contrasting textures and creamy layers inside."],["8068","Golden baked pastries","Two golden pastries fresh from the oven."],["9329","Chocolate dessert with cream","A dark chocolate dessert served with a little cream and cocoa."]];
@@ -56,10 +71,32 @@ const el=id=>document.getElementById(id),spread=el('spread'),left=el('leftPage')
 const src=i=>'assets/hobbies/pastry/IMG_'+desserts[i][0]+'.jpeg';
 function preload(i){if(i>=0&&i<desserts.length){const img=new Image();img.src=src(i);return img;}}
 function populate(page,i){const [file,title,description]=desserts[i];const q=id=>page.querySelector('#'+id);if(q('dessert')){q('dessert').textContent=title;q('description').textContent=description;q('entry').textContent='Dessert no. '+String(i+1).padStart(2,'0');q('leftNumber').textContent=String(i*2+1).padStart(2,'0');}if(q('photo')){q('photo').src=src(i);q('photo').alt=title;q('rightNumber').textContent=String(i*2+2).padStart(2,'0');}}
-function controls(){el('prev').disabled=busy||current===0;el('next').disabled=busy||current===desserts.length-1;}
+function controls(){left.setAttribute("aria-disabled",String(busy||current===0));right.setAttribute("aria-disabled",String(busy||current===desserts.length-1));}
 function render(){populate(left,current);populate(right,current);el('count').textContent=String(current+1).padStart(2,'0')+' / '+String(desserts.length).padStart(2,'0');controls();preload(current+1);preload(current-1);}
-function clonePage(page,i){const clone=page.cloneNode(true);populate(clone,i);clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));clone.querySelectorAll('button').forEach(n=>{n.tabIndex=-1;n.disabled=true;});return clone;}
+function clonePage(page,i){const clone=page.cloneNode(true);populate(clone,i);clone.removeAttribute('id');clone.removeAttribute('tabindex');clone.removeAttribute('aria-disabled');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));clone.querySelectorAll('button').forEach(n=>{n.tabIndex=-1;n.disabled=true;});return clone;}
 function face(page,i,reverse){const node=document.createElement('div');node.className='flip-face'+(reverse?' reverse':'');node.append(clonePage(page,i));return node;}
-async function move(delta){const next=current+delta;if(busy||next<0||next>=desserts.length)return;busy=true;controls();const img=preload(next);if(img&&img.decode)await Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,600))]);const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced||matchMedia('(max-width:700px)').matches){current=next;busy=false;render();if(!reduced){spread.classList.remove('mobile-turn');void spread.offsetWidth;spread.classList.add('mobile-turn');}return;}const sheet=document.createElement('div');sheet.className='flip-sheet '+(delta>0?'forward':'backward');sheet.setAttribute('aria-hidden','true');sheet.inert=true;sheet.append(face(delta>0?right:left,current,false),face(delta>0?left:right,next,true));spread.append(sheet);if(delta>0)populate(right,next);else populate(left,next);let finished=false;function finish(){if(finished)return;finished=true;current=next;busy=false;render();sheet.remove();}sheet.addEventListener('animationend',finish,{once:true});setTimeout(finish,1000);}
-el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}if(e.key==='ArrowRight'){e.preventDefault();move(1)}});let touchX=0,touchY=0;spread.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});spread.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});render();
+async function move(delta){
+const next=current+delta;if(busy||next<0||next>=desserts.length)return;
+busy=true;controls();const img=preload(next);if(img&&img.decode)await Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,700))]);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced){current=next;busy=false;render();return;}
+if(matchMedia('(max-width:700px)').matches){
+const out=spread.animate([{transform:'perspective(1000px) rotateY(0deg)'},{transform:'perspective(1000px) rotateY('+(-delta*12)+'deg)',opacity:.45}],{duration:180,easing:'ease-in'});
+await out.finished.catch(()=>{});current=next;render();
+await spread.animate([{transform:'perspective(1000px) rotateY('+(delta*12)+'deg)',opacity:.45},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'}).finished.catch(()=>{});busy=false;controls();return;
+}
+const direction=delta>0?'forward':'backward',sheet=document.createElement('div'),shadow=document.createElement('div');
+sheet.className='flip-sheet '+direction;shadow.className='turn-shadow '+direction;sheet.setAttribute('aria-hidden','true');sheet.inert=true;
+sheet.append(face(delta>0?right:left,current,false),face(delta>0?left:right,next,true));
+spread.append(shadow,sheet);
+if(delta>0)populate(right,next);else populate(left,next);
+const sign=delta>0?-1:1;
+const anim=sheet.animate([{transform:'rotateY(0deg)',offset:0},{transform:'rotateY('+sign*35+'deg)',offset:.22},{transform:'rotateY('+sign*105+'deg)',offset:.58},{transform:'rotateY('+sign*180+'deg)',offset:1}],{duration:920,easing:'cubic-bezier(.42,0,.24,1)',fill:'forwards'});
+shadow.animate([{opacity:0},{opacity:.65,offset:.5},{opacity:0}],{duration:920,easing:'ease-in-out'});
+await anim.finished.catch(()=>{});current=next;busy=false;render();sheet.remove();shadow.remove();
+}
+let lastSwipe=0;
+left.addEventListener('click',()=>{if(Date.now()-lastSwipe>400)move(-1)});
+right.addEventListener('click',()=>{if(Date.now()-lastSwipe>400)move(1)});
+for(const [page,delta] of [[left,-1],[right,1]])page.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(delta);}});document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}if(e.key==='ArrowRight'){e.preventDefault();move(1)}});let touchX=0,touchY=0;spread.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});spread.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){lastSwipe=Date.now();move(dx<0?1:-1)}},{passive:true});render();
 </script></body></html>
