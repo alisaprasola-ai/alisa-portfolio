@@ -35,6 +35,18 @@ body.pastry-page{background:#f3f0e6;color:#262626}
 .turn-shadow.backward{right:0;background:linear-gradient(270deg,transparent 15%,#2225)}
 @media(max-width:900px) and (min-width:701px){.journal-spread{min-height:480px}.journal-leaf{padding-inline:26px}.editorial-content{gap:12px}}
 @media(max-width:700px){.pastry-main{padding:22px 14px 55px}.pastry-sub{margin-bottom:24px}.book-cover{padding:3px 5px 5px 7px}.journal-spread{grid-template-columns:1fr;aspect-ratio:auto;min-height:0}.journal-leaf{padding:22px 28px 42px}.journal-photo{height:340px;flex:none}.journal-photo img{max-height:340px}.editorial-content{margin-top:12px;gap:16px}.editorial-title h2{font-size:20px}.editorial-description p{font-size:14px}.right-leaf{min-height:220px;border-top:1px solid #ddd}.flip-sheet{display:none}}
+
+/* Editorial reading layout: generous measure, no competing columns. */
+.editorial-content{display:flex;flex-direction:column;justify-content:center;align-items:stretch;flex:1;min-height:0;gap:24px;margin:0;padding:24px 0 40px;max-width:100%}
+.editorial-title{min-width:0}
+.editorial-title h2{font-size:clamp(24px,3.1vw,42px);line-height:1.08;letter-spacing:-.035em;overflow-wrap:anywhere;margin:12px 0 14px;text-transform:none}
+.editorial-description{min-width:0;max-width:100%;border-top:1px solid #b8b8b0;padding-top:22px}
+.editorial-description p{font-size:clamp(15px,1.6vw,21px);line-height:1.65;overflow-wrap:break-word}
+.editorial-meta{display:none}
+.journal-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.editorial-title{display:flex;flex-direction:column}
+.editorial-title .journal-label{order:-1}
+@media(max-width:700px){.editorial-content{padding:18px 0 12px;gap:18px}.editorial-title h2{font-size:28px}.editorial-description{padding-top:16px}.editorial-description p{font-size:16px}}
 </style></head>
 <body class="pastry-page"><main class="pastry-main"><a href="index.html#about" class="back-link"><svg class="back-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg><span>Back</span></a><h1>My Pastry Journal.</h1><p class="pastry-sub">A little collection of sweet creations.</p>
 <div class="book-cover"><article class="journal-spread" id="spread" aria-label="Open pastry journal">
