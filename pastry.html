@@ -1,68 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Pastry Journal — Alisa Prasol</title><link rel="stylesheet" href="styles.css"><link rel="icon" href="favicon.ico">
 <style>
-body.pastry-page{background:#f1f0ed;color:#393329}
-.pastry-main{max-width:1120px;margin:auto;padding:32px 30px 86px}
-.pastry-main>h1{text-align:center;font-size:clamp(34px,5vw,56px);font-weight:500;letter-spacing:-.055em;margin:36px 0 8px}
-.pastry-sub{text-align:center;color:#756e63;font-size:15px;margin:0 0 42px}
-.book-cover{position:relative;padding:8px 10px 10px;background:repeating-linear-gradient(90deg,#ac7564 0 1px,#b67e6c 1px 3px);border-radius:3px 4px 4px 3px;box-shadow:0 25px 38px #40312430,0 4px 10px #40312425}
-.journal-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:620px;aspect-ratio:1.48;perspective:2200px;isolation:isolate;box-shadow:0 3px 0 #c7bba3,0 5px 0 #e2d6bd,0 7px 0 #bdb095;background:#f3ebd8}
-.journal-leaf{min-width:0;position:relative;display:flex;flex-direction:column;padding:clamp(26px,4.2vw,56px) clamp(26px,4vw,50px) 56px;background-color:#f5eedc;background-image:linear-gradient(110deg,#ffffff20,#a6905a08),repeating-linear-gradient(0deg,#6e5a3710 0px,transparent .5px,transparent 4px);box-sizing:border-box;color:#373126}
-.left-leaf{border-left:3px double #c9bda45e;background-image:linear-gradient(90deg,#c5b89b40,transparent 7%,transparent 86%,#9d885b25 98%,#77644240)}
-.right-leaf{border-right:3px double #c9bda45e;background-image:linear-gradient(90deg,#77644238,transparent 10%,transparent 94%,#c5b89b26)}
-.journal-mast{display:flex;align-items:center;gap:18px;border-top:1px dotted #9e927b;border-bottom:1px dotted #9e927b;padding:14px 0;min-height:94px}
-.journal-kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;line-height:1.6;flex:0 0 25%;text-align:center;color:#655947}
-.journal-mast h2{border-left:1px dotted #a69b83;padding-left:18px;margin:0;font-size:clamp(25px,3vw,39px);line-height:1.05;font-weight:600;letter-spacing:-.04em}
-.journal-copy{display:grid;grid-template-columns:25% 1fr;gap:18px;margin-top:24px;align-items:start}
-.journal-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#82745e;line-height:1.7}
-.journal-copy p{font-size:clamp(15px,1.45vw,19px);line-height:1.7;margin:0;color:#51483a}
-.journal-ornament{width:76px;height:76px;margin-top:auto;margin-left:12px;color:#766449;opacity:.75}
-.right-mast{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;text-align:center;border-top:1px dotted #9e927b;border-bottom:1px dotted #9e927b;padding:20px 0;min-height:94px;align-items:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;line-height:1.6}
-.right-mast span+span{border-left:1px dotted #a69b83}
-.journal-photo{margin:24px auto 6px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
-.journal-photo img{display:block;max-width:88%;width:auto;height:auto;max-height:360px;object-fit:contain;border:6px solid #fffcf3;box-shadow:0 1px 5px #584e3925}
-.page-foot{position:absolute;bottom:16px;left:clamp(26px,4vw,50px);right:clamp(26px,4vw,50px);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#756a56;letter-spacing:.04em}
-.page-turn{display:inline-flex;align-items:center;gap:8px;padding:10px 0;border:0;background:transparent;color:#4b4131;font:inherit;letter-spacing:.04em;cursor:pointer;min-height:44px}
-.page-turn svg{width:20px;height:14px;transition:transform .2s}
-.page-turn:hover:not(:disabled) svg{transform:translateX(4px)}
-.page-turn.prev:hover:not(:disabled) svg{transform:translateX(-4px)}
-.page-turn:disabled{opacity:.38;cursor:default}
-.page-turn:focus-visible{outline:2px solid #826d50;outline-offset:4px}
-.journal-count{text-align:center;font-size:11px;letter-spacing:.17em;color:#756d60;margin:25px 0 0}
-.flip-sheet{position:absolute;top:0;bottom:0;width:50%;z-index:10;transform-style:preserve-3d;pointer-events:none}
-.flip-sheet.forward{left:50%;transform-origin:left center;animation:turn-forward .85s cubic-bezier(.48,.08,.25,1) both}
-.flip-sheet.backward{left:0;transform-origin:right center;animation:turn-backward .85s cubic-bezier(.48,.08,.25,1) both}
-.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.flip-face.reverse{transform:rotateY(180deg)}
-.flip-face .journal-leaf{height:100%;width:100%;min-height:0}
-.flip-face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#31261522,transparent 28%,transparent 75%,#31261512);pointer-events:none}
-@keyframes turn-forward{0%{transform:rotateY(0)}48%{filter:brightness(.92)}100%{transform:rotateY(-180deg)}}
-@keyframes turn-backward{0%{transform:rotateY(0)}48%{filter:brightness(.92)}100%{transform:rotateY(180deg)}}
-.journal-spread.mobile-turn{animation:mobile-turn .45s ease both}
-@keyframes mobile-turn{0%{transform:perspective(1100px) rotateY(-5deg);opacity:.55}100%{transform:none;opacity:1}}
-@media(min-width:701px) and (max-width:900px){.journal-spread{min-height:550px;aspect-ratio:auto}.journal-photo img{max-height:290px}.journal-mast,.right-mast{min-height:104px}.journal-leaf{padding-inline:24px}}
-@media(max-width:700px){.pastry-main{padding:22px 12px 55px}.pastry-main>h1{margin-top:28px}.pastry-sub{margin-bottom:26px}.book-cover{padding:5px 6px 8px}.journal-spread{grid-template-columns:1fr;aspect-ratio:auto;min-height:0}.journal-leaf{padding:24px 24px 58px}.journal-mast{min-height:0}.journal-mast h2{font-size:30px}.journal-copy p{font-size:16px}.journal-ornament{display:none}.right-leaf{border-top:1px solid #cbbda4}.right-mast{min-height:0;padding:12px 0}.journal-photo{margin-top:18px}.journal-photo img{max-width:100%;max-height:420px}.page-foot{left:24px;right:24px;bottom:8px}.journal-count{margin-top:20px}.flip-sheet{display:none}}
-@media(prefers-reduced-motion:reduce){.flip-sheet,.journal-spread.mobile-turn{animation:none}.page-turn svg{transition:none}}
-
-.left-leaf .page-foot{justify-content:flex-end}.right-leaf .page-foot{justify-content:flex-start}
+body.pastry-page{background:#f3f0e6;color:#262626}
+.pastry-main{max-width:1040px;margin:auto;padding:32px 28px 76px}
+.pastry-main>h1{text-align:center;font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:-.05em;margin:30px 0 8px}
+.pastry-sub{text-align:center;color:#77756e;font-size:14px;margin:0 0 38px}
+.book-cover{position:relative;padding:3px 10px 5px 12px;background:linear-gradient(90deg,#424344 0 3px,#a3a3a3 3px 5px,#555658 5px 8px,#e0dfdc 8px 98%,#bdbdbb 98%);border-radius:2px;box-shadow:-10px 9px 15px #27272530,0 24px 27px -12px #29282165,0 5px 8px #29282122}
+.journal-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1.48;min-height:500px;perspective:1800px;perspective-origin:50% 50%;background:#f8f8f5;box-shadow:0 2px 0 #cacac6,0 4px 0 #e3e3df}
+.journal-leaf{min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;box-sizing:border-box;padding:24px clamp(24px,4.5vw,62px) 42px;background:#f8f8f5;color:#262626}
+.left-leaf{background:linear-gradient(90deg,#d7d7d4 0,#efefec 5%,#f8f8f5 90%,#fff 100%)}
+.right-leaf{background:linear-gradient(90deg,#d5d5d1 0,#efefec 8%,#f8f8f5 85%,#ededeb 100%)}
+.running-head{text-align:center;font-size:8px;font-weight:600;letter-spacing:.17em;margin-bottom:20px}
+.journal-photo{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;margin:0;width:100%}
+.journal-photo img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center}
+.editorial-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start;margin-top:26px}
+.editorial-title h2{font-size:clamp(16px,2vw,27px);line-height:1.1;font-weight:700;letter-spacing:-.025em;text-transform:uppercase;margin:0 0 12px}
+.journal-label{font-size:10px;color:#5c5c58;display:block}
+.editorial-meta{font-size:10px;line-height:1.5;margin-top:26px;padding-top:10px;border-top:1px solid #a7a7a0;color:#65655f}
+.editorial-description p{font-size:clamp(13px,1.35vw,17px);line-height:1.6;margin:0;color:#363633}
+.page-foot{position:absolute;bottom:13px;left:0;right:0;display:flex;justify-content:center;font-size:10px;color:#686863}
 #leftPage,#rightPage{cursor:pointer;touch-action:pan-y}
 #leftPage[aria-disabled=true],#rightPage[aria-disabled=true]{cursor:default}
-#leftPage:focus-visible,#rightPage:focus-visible{outline:2px solid #826d50;outline-offset:-5px}
-.journal-spread{perspective:1800px;perspective-origin:50% 50%;isolation:auto}
-.flip-sheet{will-change:transform;transform-style:preserve-3d}
-.flip-sheet.forward,.flip-sheet.backward{animation:none}
-.flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.25px)}
+#leftPage:focus-visible,#rightPage:focus-visible{outline:2px solid #777;outline-offset:-5px}
+.journal-count{text-align:center;font-size:11px;letter-spacing:.15em;color:#77756e;margin:26px 0 0}
+.flip-sheet{position:absolute;top:0;bottom:0;width:50%;z-index:10;transform-style:preserve-3d;pointer-events:none;will-change:transform}
+.flip-sheet.forward{left:50%;transform-origin:left center}
+.flip-sheet.backward{left:0;transform-origin:right center}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform:translateZ(.25px)}
 .flip-face.reverse{transform:rotateY(180deg) translateZ(.25px)}
-.flip-face::after{background:linear-gradient(90deg,#34261930,transparent 35%,transparent 75%,#34261912)}
+.flip-face .journal-leaf{height:100%;width:100%;min-height:0}
+.flip-face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2222,transparent 30%,transparent 75%,#2221);pointer-events:none}
 .turn-shadow{position:absolute;top:0;bottom:0;width:50%;z-index:8;pointer-events:none;opacity:0}
-.turn-shadow.forward{left:0;background:linear-gradient(90deg,transparent 15%,#40301d55)}
-.turn-shadow.backward{right:0;background:linear-gradient(270deg,transparent 15%,#40301d55)}
-@media(max-width:700px){.journal-spread.mobile-turn{animation:none}.journal-leaf{transform-origin:center left}}
+.turn-shadow.forward{left:0;background:linear-gradient(90deg,transparent 15%,#2225)}
+.turn-shadow.backward{right:0;background:linear-gradient(270deg,transparent 15%,#2225)}
+@media(max-width:900px) and (min-width:701px){.journal-spread{min-height:480px}.journal-leaf{padding-inline:26px}.editorial-content{gap:12px}}
+@media(max-width:700px){.pastry-main{padding:22px 14px 55px}.pastry-sub{margin-bottom:24px}.book-cover{padding:3px 5px 5px 7px}.journal-spread{grid-template-columns:1fr;aspect-ratio:auto;min-height:0}.journal-leaf{padding:22px 28px 42px}.journal-photo{height:340px;flex:none}.journal-photo img{max-height:340px}.editorial-content{margin-top:12px;gap:16px}.editorial-title h2{font-size:20px}.editorial-description p{font-size:14px}.right-leaf{min-height:220px;border-top:1px solid #ddd}.flip-sheet{display:none}}
 </style></head>
 <body class="pastry-page"><main class="pastry-main"><a href="index.html#about" class="back-link"><svg class="back-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg><span>Back</span></a><h1>My Pastry Journal.</h1><p class="pastry-sub">A little collection of sweet creations.</p>
 <div class="book-cover"><article class="journal-spread" id="spread" aria-label="Open pastry journal">
-<section class="journal-leaf left-leaf" id="leftPage" tabindex="0" aria-label="Previous dessert"><div class="journal-mast"><span class="journal-kicker">Alisa<br>Prasol<br>·<br>Pastry</span><h2 id="dessert"></h2></div><div class="journal-copy"><span class="journal-label" id="entry"></span><p id="description"></p></div><footer class="page-foot"><span id="leftNumber"></span></footer></section>
-<section class="journal-leaf right-leaf" id="rightPage" tabindex="0" aria-label="Next dessert"><div class="right-mast"><span>From my<br>kitchen</span><span>Sweet<br>creations</span><span>Personal<br>journal</span></div><figure class="journal-photo"><img id="photo" alt=""></figure><footer class="page-foot"><span id="rightNumber"></span></footer></section></article></div>
+<section class="journal-leaf left-leaf" id="leftPage" tabindex="0" aria-label="Previous dessert"><div class="running-head">ALISA'S PASTRY JOURNAL</div><figure class="journal-photo"><img id="photo" alt=""></figure><footer class="page-foot"><span id="leftNumber"></span></footer></section>
+<section class="journal-leaf right-leaf" id="rightPage" tabindex="0" aria-label="Next dessert"><div class="running-head">ALISA'S PASTRY JOURNAL</div><div class="editorial-content"><div class="editorial-title"><h2 id="dessert"></h2><span id="entry" class="journal-label"></span><div class="editorial-meta">Personal baking journal<br>Sweet creations</div></div><div class="editorial-description"><p id="description"></p></div></div><footer class="page-foot"><span id="rightNumber"></span></footer></section></article></div>
 <p class="journal-count" id="count" aria-live="polite"></p></main>
 <script>
 const desserts=[["0293","Chocolate brownies","Rich, dark chocolate squares with a delicate crackly top."],["1075","Chocolate swirl pastries","Layers of chocolate and pale dough, rolled into a striking swirl."],["1353","Layered celebration cake","Chocolate-colored sponge layers, generous cream and a decorated top."],["1396","Chocolate pastries","Small chocolate-topped pastries with delicate layers and a soft filling."],["1691","Cocoa-dusted dessert","A cocoa-covered dessert with a playful swan decoration."],["2076","Powdered sugar pastry","Golden, delicate pastry layers finished with a generous dusting of sugar."],["2916","Plated chocolate dessert","A carefully composed dessert with contrasting layers and a chocolate garnish."],["3655","Sweet rolls","Golden spirals baked together in a rectangular dish."],["3745","Braided chocolate bread","A beautifully twisted loaf with dark chocolate ribbons running through its golden layers."],["4090","Decorated gingerbread","Playful festive cookies with little details drawn in white icing."],["4706","Decorated madeleines","Shell-shaped cakes with chocolate and colorful floral decorations."],["6463","Chocolate layered dessert","A chocolate shell reveals contrasting textures and creamy layers inside."],["8068","Golden baked pastries","Two golden pastries fresh from the oven."],["9329","Chocolate dessert with cream","A dark chocolate dessert served with a little cream and cocoa."]];
@@ -70,7 +47,7 @@ let current=0,busy=false;
 const el=id=>document.getElementById(id),spread=el('spread'),left=el('leftPage'),right=el('rightPage');
 const src=i=>'assets/hobbies/pastry/IMG_'+desserts[i][0]+'.jpeg';
 function preload(i){if(i>=0&&i<desserts.length){const img=new Image();img.src=src(i);return img;}}
-function populate(page,i){const [file,title,description]=desserts[i];const q=id=>page.querySelector('#'+id);if(q('dessert')){q('dessert').textContent=title;q('description').textContent=description;q('entry').textContent='Dessert no. '+String(i+1).padStart(2,'0');q('leftNumber').textContent=String(i*2+1).padStart(2,'0');}if(q('photo')){q('photo').src=src(i);q('photo').alt=title;q('rightNumber').textContent=String(i*2+2).padStart(2,'0');}}
+function populate(page,i){const [file,title,description]=desserts[i];const q=id=>page.querySelector('#'+id);if(q('dessert'))q('dessert').textContent=title;if(q('description'))q('description').textContent=description;if(q('entry'))q('entry').textContent='Dessert no. '+String(i+1).padStart(2,'0');if(q('photo')){q('photo').src=src(i);q('photo').alt=title;}if(q('leftNumber'))q('leftNumber').textContent=String(i*2+1).padStart(2,'0');if(q('rightNumber'))q('rightNumber').textContent=String(i*2+2).padStart(2,'0');}
 function controls(){left.setAttribute("aria-disabled",String(busy||current===0));right.setAttribute("aria-disabled",String(busy||current===desserts.length-1));}
 function render(){populate(left,current);populate(right,current);el('count').textContent=String(current+1).padStart(2,'0')+' / '+String(desserts.length).padStart(2,'0');controls();preload(current+1);preload(current-1);}
 function clonePage(page,i){const clone=page.cloneNode(true);populate(clone,i);clone.removeAttribute('id');clone.removeAttribute('tabindex');clone.removeAttribute('aria-disabled');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));clone.querySelectorAll('button').forEach(n=>{n.tabIndex=-1;n.disabled=true;});return clone;}
