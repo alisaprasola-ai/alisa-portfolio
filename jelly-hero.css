@@ -1,0 +1,125 @@
+.hero.jelly-hero {
+  overflow: clip;
+  padding: clamp(50px, 6.2vw, 88px) 20px clamp(54px, 6vw, 86px);
+}
+
+.jelly-hero .jelly-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jelly-word {
+  display: flex;
+  position: relative;
+  width: min(100%, 68rem);
+  aspect-ratio: var(--atlas-width) / var(--atlas-height);
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.jelly-word canvas {
+  position: absolute;
+  inset: -76px -41px;
+  width: calc(100% + 82px);
+  height: calc(100% + 152px);
+  pointer-events: none;
+  visibility: hidden;
+  filter: drop-shadow(0 9px 10px rgb(69 38 80 / 0.13));
+}
+
+.jelly-letter {
+  position: relative;
+  flex: var(--letter-width) 0 0px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jelly-letter:enabled {
+  cursor: grab;
+  touch-action: none;
+}
+
+.jelly-letter[data-held] {
+  cursor: grabbing;
+  z-index: 2;
+}
+
+.jelly-letter:focus-visible {
+  z-index: 3;
+  border-radius: 18px;
+  outline: 2px solid #6954a6;
+  outline-offset: -2px;
+}
+
+.jelly-letter-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('assets/portfolio-jelly.webp');
+  background-repeat: no-repeat;
+  background-size: calc(100% * var(--atlas-width) / var(--letter-width)) 100%;
+  background-position: calc(100% * var(--letter-start) / (var(--atlas-width) - var(--letter-width))) 0;
+  filter: drop-shadow(0 9px 10px rgb(69 38 80 / 0.13));
+}
+
+.jelly-has-canvas canvas {
+  visibility: visible;
+}
+
+.jelly-has-canvas .jelly-letter-art {
+  visibility: hidden;
+}
+
+.hero.jelly-hero > .jelly-hint {
+  margin: 13px 0 clamp(26px, 4.2vw, 49px);
+  color: #685d72;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hero.jelly-hero > .hero-tagline {
+  margin: 0 auto 12px;
+  color: var(--ink);
+  font-size: clamp(24px, 3.05vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero.jelly-hero > .hero-description {
+  max-width: 41rem;
+  margin: 0 auto 22px;
+}
+
+@media (max-width: 600px) {
+  .hero.jelly-hero {
+    padding-inline: 16px;
+  }
+
+  .jelly-word canvas {
+    inset-inline: -16px;
+    width: calc(100% + 32px);
+    filter: drop-shadow(0 4px 6px rgb(69 38 80 / 0.13));
+  }
+
+  .jelly-letter-art {
+    filter: drop-shadow(0 4px 6px rgb(69 38 80 / 0.13));
+  }
+
+  .hero.jelly-hero > .jelly-hint {
+    margin-top: 9px;
+  }
+}
