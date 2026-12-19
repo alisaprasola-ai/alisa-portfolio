@@ -61,26 +61,24 @@
   --career-rail: 8px;
   --career-pin-top: 10px;
   position: relative;
+  --career-step-gap: clamp(34px, 6vw, 67px);
   display: grid;
-  gap: clamp(34px, 6vw, 67px);
+  gap: var(--career-step-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.career-timeline::before,
-.career-timeline::after {
+.career-step:not(:last-child)::after {
+  content: '';
   position: absolute;
   top: var(--career-pin-top);
-  bottom: 0;
+  bottom: calc(-1 * (var(--career-step-gap) + var(--career-pin-top)));
   left: var(--career-rail);
   width: 1px;
+  background-color: var(--career-line);
   pointer-events: none;
-}
-
-.career-timeline::before {
-  content: '';
-  background: var(--career-line);
+  transform: translateX(-50%);
 }
 
 .career-step {
@@ -103,7 +101,8 @@
   transform: translate(-50%, -50%);
 }
 
-.career-step:first-child::before {
+.career-step:first-child::before,
+.career-step:last-child::before {
   border-color: #f3f3f3;
   background: #f3f3f3;
 }
@@ -113,7 +112,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 2px 15px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .career-dates,
@@ -184,19 +183,22 @@
 .career-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 14px 0 0;
+  gap: 7px;
+  margin: 17px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .career-tags li {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border: 1px solid var(--career-line);
   border-radius: 999px;
-  color: #c9c9c9;
+  color: #d2d2d2;
   font-size: 13px;
+  font-weight: 600;
   line-height: 1.4;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
 }
 
 .career .tools-section {
@@ -270,24 +272,23 @@
 
 @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
   @media (prefers-reduced-motion: no-preference) {
-    .career-timeline {
-      view-timeline-name: --career-in-view;
+    .career-step:not(:last-child) {
+      view-timeline-name: --career-step-in-view;
     }
 
-    .career-timeline::after {
-      content: '';
-      background: #e5e5e5;
-      transform-origin: top;
+    .career-step:not(:last-child)::after {
+      background-image: linear-gradient(#e5e5e5, #e5e5e5);
+      background-repeat: no-repeat;
       animation: career-rail-progress linear both;
-      animation-timeline: --career-in-view;
-      animation-range: entry 30% exit 45%;
+      animation-timeline: --career-step-in-view;
+      animation-range: entry 45% cover 53%;
     }
   }
 }
 
 @keyframes career-rail-progress {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+  from { background-size: 100% 0%; }
+  to { background-size: 100% 100%; }
 }
 
 @media (max-width: 600px) {
