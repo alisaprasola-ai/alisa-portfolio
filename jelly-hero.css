@@ -15,11 +15,13 @@
 }
 
 .jelly-word {
+  --jelly-shadow: drop-shadow(2px 8px 5px rgb(39 26 48 / 0.25))
+    drop-shadow(3px 9px 12px rgb(51 34 60 / 0.15));
   display: flex;
   position: relative;
   width: min(100%, 68rem);
   aspect-ratio: var(--atlas-width) / var(--atlas-height);
-  margin-inline: auto;
+  margin: 0 auto clamp(30px, 4.7vw, 62px);
   isolation: isolate;
 }
 
@@ -30,7 +32,6 @@
   height: calc(100% + 152px);
   pointer-events: none;
   visibility: hidden;
-  filter: drop-shadow(0 9px 10px rgb(69 38 80 / 0.13));
 }
 
 .jelly-letter {
@@ -71,7 +72,11 @@
   background-repeat: no-repeat;
   background-size: calc(100% * var(--atlas-width) / var(--letter-width)) 100%;
   background-position: calc(100% * var(--letter-start) / (var(--atlas-width) - var(--letter-width))) 0;
-  filter: drop-shadow(0 9px 10px rgb(69 38 80 / 0.13));
+}
+
+.jelly-word canvas,
+.jelly-letter-art {
+  filter: saturate(1.45) contrast(1.12) var(--jelly-shadow);
 }
 
 .jelly-has-canvas canvas {
@@ -80,13 +85,6 @@
 
 .jelly-has-canvas .jelly-letter-art {
   visibility: hidden;
-}
-
-.hero.jelly-hero > .jelly-hint {
-  margin: 13px 0 clamp(26px, 4.2vw, 49px);
-  color: #685d72;
-  font-size: 14px;
-  line-height: 1.4;
 }
 
 .hero.jelly-hero > .hero-tagline {
@@ -109,17 +107,13 @@
     padding-inline: 16px;
   }
 
+  .jelly-word {
+    --jelly-shadow: drop-shadow(1px 4px 3px rgb(39 26 48 / 0.25))
+      drop-shadow(2px 6px 7px rgb(51 34 60 / 0.15));
+  }
+
   .jelly-word canvas {
     inset-inline: -16px;
     width: calc(100% + 32px);
-    filter: drop-shadow(0 4px 6px rgb(69 38 80 / 0.13));
-  }
-
-  .jelly-letter-art {
-    filter: drop-shadow(0 4px 6px rgb(69 38 80 / 0.13));
-  }
-
-  .hero.jelly-hero > .jelly-hint {
-    margin-top: 9px;
   }
 }
