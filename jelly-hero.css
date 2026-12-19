@@ -88,6 +88,17 @@
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @supports (mask-image: url('assets/portfolio-jelly.webp')) {
+    .jelly-word[data-entrance]::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-color: #c3c5cb;
+      mask: url('assets/portfolio-jelly.webp') center / 100% 100% no-repeat;
+    }
+  }
+
   .jelly-word[data-entrance="waiting"] .jelly-letter-art {
     animation: jelly-reveal-fallback 3s step-end both;
   }
