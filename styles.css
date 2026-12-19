@@ -337,20 +337,12 @@ a.project-link[href$="pmeos.html"] .project-visual {
 }
 
 .home-footer-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px 24px;
   width: min(calc(100% - 48px), 72rem);
   margin-inline: auto;
-}
-
-.home-footer p {
-  margin: 0;
-}
-
-.home-footer-credit {
-  text-align: center;
 }
 
 .home-footer-links {
@@ -358,7 +350,6 @@ a.project-link[href$="pmeos.html"] .project-visual {
   flex-wrap: wrap;
   justify-content: center;
   gap: 7px 16px;
-  margin-top: 7px;
   color: #e6e8eb;
 }
 
@@ -369,19 +360,16 @@ a.project-link[href$="pmeos.html"] .project-visual {
 }
 
 .home-footer-copyright {
-  justify-self: end;
+  margin: 0;
   text-align: right;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 540px) {
   .home-footer-inner {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
+    flex-direction: column;
   }
 
   .home-footer-copyright {
-    justify-self: center;
     text-align: center;
   }
 }
