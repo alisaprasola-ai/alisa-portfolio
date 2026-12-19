@@ -40,23 +40,6 @@
   border-radius: inherit;
 }
 
-.career-personal-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 13px;
-  margin-top: 10px;
-  color: var(--career-muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.career-personal-links a:hover,
-.career-personal-links a:focus-visible {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .career-bio {
   display: grid;
   gap: 13px;
