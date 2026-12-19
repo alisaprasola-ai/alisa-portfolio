@@ -1,83 +1,68 @@
 .theme-transition {
   --theme-space: clamp(150px, 17vw, 232px);
-  --theme-drop-distance: clamp(66px, 10vw, 124px);
+  --theme-arc-height: clamp(78px, 12vw, 158px);
   position: relative;
   height: calc(var(--theme-space) * 2);
   overflow: hidden;
   isolation: isolate;
-  scroll-margin-top: calc(100vh - var(--theme-space) * 0.93);
-  scroll-margin-top: calc(100svh - var(--theme-space) * 0.93);
+  scroll-margin-top: 46vh;
 }
 
-.theme-fill {
+.theme-transition::before,
+.theme-transition::after {
+  content: '';
   position: absolute;
-  inset: 50% 0 -1px;
+  inset-inline: 0;
   background: #000;
 }
 
-.theme-drop {
-  position: absolute;
+.theme-transition::before {
   top: 50%;
-  left: 50%;
-  width: clamp(64px, 10vw, 132px);
-  height: clamp(41px, 6vw, 78px);
-  border-radius: 45% 55% 49% 51% / 51% 45% 55% 49%;
-  opacity: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 24% 20% at 32% 24%, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.36) 42%, transparent 88%),
-    radial-gradient(ellipse 40% 19% at 65% 82%, rgb(164 242 255 / 0.38), transparent),
-    linear-gradient(128deg, #ff65b2 5%, #d957ef 34%, #8156ff 64%, #41d3f5 96%);
-  box-shadow: inset 0 2px 5px rgb(255 255 255 / 0.49), inset 0 -7px 12px rgb(40 13 83 / 0.44), 0 10px 22px rgb(103 45 155 / 0.26);
+  bottom: -1px;
 }
 
-@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+.theme-transition::after {
+  bottom: calc(50% - 1px);
+  height: var(--theme-arc-height);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: scaleY(0);
+  transform-origin: center bottom;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 61%) {
   @media (prefers-reduced-motion: no-preference) {
     .theme-transition {
-      view-timeline-name: --theme-in-view;
+      view-timeline-name: --theme-arc-in-view;
     }
 
-    .theme-fill,
-    .theme-drop {
-      animation-timeline: --theme-in-view;
-      animation-range: entry 18% entry 99%;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-    }
-
-    .theme-fill {
-      animation-name: theme-fill-spread;
-    }
-
-    .theme-drop {
-      animation-name: theme-drop-bounce;
+    .theme-transition::after {
+      animation: theme-arc-reveal linear both;
+      animation-timeline: --theme-arc-in-view;
+      animation-range: entry 15% cover 61%;
     }
   }
 }
 
-@keyframes theme-fill-spread {
-  0%, 29% { clip-path: ellipse(0% 0% at 50% 0%); }
-  41% { clip-path: ellipse(12% 43% at 50% 9%); }
-  58% { clip-path: ellipse(35% 80% at 50% 28%); }
-  77% { clip-path: ellipse(59% 111% at 50% 62%); }
-  93%, 100% { clip-path: ellipse(86% 160% at 50% 58%); }
-}
+@keyframes theme-arc-reveal {
+  from {
+    transform: scaleY(0.15);
+    animation-timing-function: cubic-bezier(0.28, 0.5, 0.37, 1);
+  }
 
-@keyframes theme-drop-bounce {
-  0% { opacity: 0; transform: translate(-59%, calc(-50% - var(--theme-drop-distance))) rotate(-12deg) scale(0.8, 1.2); }
-  17% { opacity: 1; }
-  34% { opacity: 1; transform: translate(-50%, -63%) scale(0.84, 1.18); }
-  41% { transform: translate(-50%, -34%) scale(1.19, 0.67); }
-  51% { transform: translate(-50%, -94%) rotate(4deg) scale(0.97, 1.02); }
-  63% { transform: translate(-50%, -37%) scale(1.13, 0.74); }
-  72% { opacity: 0.95; transform: translate(-50%, -42%) scale(1.36, 0.54); }
-  88% { opacity: 0.4; transform: translate(-50%, -14%) scale(2.4, 0.16); }
-  100% { opacity: 0; transform: translate(-50%, 0) scale(2.8, 0.05); }
+  44% {
+    transform: scaleY(1);
+    animation-timing-function: cubic-bezier(0.36, 0.05, 0.42, 1);
+  }
+
+  to {
+    transform: scaleY(0);
+  }
 }
 
 @media (max-width: 600px) {
   .theme-transition {
     --theme-space: clamp(110px, 18vw, 155px);
+    --theme-arc-height: clamp(62px, 16vw, 96px);
   }
 }
 
