@@ -76,7 +76,7 @@
   bottom: calc(-1 * (var(--career-step-gap) + var(--career-pin-top)));
   left: var(--career-rail);
   width: 1px;
-  background-color: var(--career-line);
+  background: var(--career-line) linear-gradient(#e5e5e5, #e5e5e5) top / 100% var(--career-progress, 0%) no-repeat;
   pointer-events: none;
   transform: translateX(-50%);
 }
@@ -97,14 +97,19 @@
   height: 14px;
   border: 1px solid #888;
   border-radius: 50%;
-  background: #000;
+  background: #000 linear-gradient(#f3f3f3, #f3f3f3) top / 100% 0% no-repeat;
   transform: translate(-50%, -50%);
 }
 
-.career-step:first-child::before,
-.career-step:last-child::before {
+.career-step[data-reached]::before {
   border-color: #f3f3f3;
-  background: #f3f3f3;
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .career-step::before {
+    transition: background-size 140ms ease-out, border-color 140ms ease-out;
+  }
 }
 
 .career-meta {
@@ -268,27 +273,6 @@
 
 .career .tools-figma-note {
   color: var(--career-muted);
-}
-
-@supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
-  @media (prefers-reduced-motion: no-preference) {
-    .career-step:not(:last-child) {
-      view-timeline-name: --career-step-in-view;
-    }
-
-    .career-step:not(:last-child)::after {
-      background-image: linear-gradient(#e5e5e5, #e5e5e5);
-      background-repeat: no-repeat;
-      animation: career-rail-progress linear both;
-      animation-timeline: --career-step-in-view;
-      animation-range: entry 45% cover 53%;
-    }
-  }
-}
-
-@keyframes career-rail-progress {
-  from { background-size: 100% 0%; }
-  to { background-size: 100% 100%; }
 }
 
 @media (max-width: 600px) {
