@@ -23,6 +23,7 @@
   }));
 
   let renderer;
+  let entranceAnimations = [];
   let frame = 0;
   let previousTime = 0;
   const clamp = (value, limit) => Math.max(-limit, Math.min(value, limit));
@@ -94,7 +95,6 @@
 
   for (const letter of letters) {
     const { button, art } = letter;
-    button.disabled = false;
 
     button.addEventListener('pointerdown', event => {
       if (event.button !== 0 || letter.pointer !== null) return;
@@ -145,6 +145,7 @@
   }
 
   motion.addEventListener('change', () => {
+    if (motion.matches) finishEntrance();
     for (const letter of letters) {
       letter.x = letter.y = letter.vx = letter.vy = 0;
     }
@@ -152,14 +153,74 @@
   });
 
   const atlas = new Image();
-  atlas.addEventListener('load', () => {
+  const resizeObserver = new ResizeObserver(paint);
+
+  function showRenderer() {
+    if (renderer || word.hasAttribute('data-entrance') || !atlas.naturalWidth) return;
     renderer = createRenderer(canvas, atlas);
     if (renderer) {
       paint();
       word.classList.add('jelly-has-canvas');
-      new ResizeObserver(paint).observe(word);
+      resizeObserver.observe(word);
+    }
+  }
+
+  function finishEntrance() {
+    delete word.dataset.entrance;
+    for (const animation of entranceAnimations) animation.cancel();
+    entranceAnimations = [];
+    for (const button of buttons) button.disabled = false;
+    showRenderer();
+  }
+
+  function dropLetters() {
+    if (word.dataset.entrance !== 'loading') return;
+    const box = word.getBoundingClientRect();
+    const height = Math.ceil(box.height + Math.max(0, box.top));
+    const rebound = Math.max(8, Math.min(18, box.height * 0.09));
+    word.dataset.entrance = 'falling';
+    entranceAnimations = buttons.map((button, index) => {
+      const tilt = (index % 2 === 0 ? -1 : 1) * (6 + index % 3 * 2);
+      return button.animate([
+        {
+          transform: `translateY(-${height}px) rotate(${tilt}deg) scale(.98, 1.03)`,
+          easing: 'cubic-bezier(.5, .05, .82, .52)'
+        },
+        {
+          transform: `translateY(${rebound * 0.28}px) rotate(${-tilt * 0.28}deg) scale(1.10, .89)`,
+          offset: 0.59,
+          easing: 'cubic-bezier(.18, .72, .42, 1)'
+        },
+        {
+          transform: `translateY(-${rebound}px) rotate(${tilt * 0.17}deg) scale(.98, 1.04)`,
+          offset: 0.76,
+          easing: 'cubic-bezier(.45, 0, .78, .55)'
+        },
+        {
+          transform: 'translateY(1px) scale(1.025, .98)',
+          offset: 0.91,
+          easing: 'ease-out'
+        },
+        { transform: 'none' }
+      ], {
+        duration: 710 + index % 3 * 23,
+        delay: index * 49,
+        fill: 'backwards'
+      });
+    });
+    Promise.allSettled(entranceAnimations.map(animation => animation.finished)).then(finishEntrance);
+  }
+
+  atlas.addEventListener('load', () => {
+    if (word.dataset.entrance !== 'loading') {
+      showRenderer();
+    } else if (document.readyState === 'complete') {
+      dropLetters();
+    } else {
+      window.addEventListener('load', dropLetters, { once: true });
     }
   });
+  atlas.addEventListener('error', finishEntrance, { once: true });
 
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
@@ -168,14 +229,13 @@
     paint();
   });
 
-  canvas.addEventListener('webglcontextrestored', () => {
-    renderer = createRenderer(canvas, atlas);
-    if (renderer) {
-      paint();
-      word.classList.add('jelly-has-canvas');
-    }
-  });
+  canvas.addEventListener('webglcontextrestored', showRenderer);
 
+  if (motion.matches || typeof buttons[0]?.animate !== 'function' || !word.hasAttribute('data-entrance')) {
+    finishEntrance();
+  } else {
+    word.dataset.entrance = 'loading';
+  }
   atlas.src = atlasUrl;
 
   function createRenderer(canvas, image) {
@@ -313,3 +373,4 @@
     };
   }
 })();
+

@@ -79,6 +79,25 @@
   filter: saturate(1.45) contrast(1.12) var(--jelly-shadow);
 }
 
+.jelly-word[data-entrance="loading"] .jelly-letter-art {
+  opacity: 0;
+}
+
+.jelly-word[data-entrance="falling"] .jelly-letter {
+  transform-origin: center 70%;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .jelly-word[data-entrance="waiting"] .jelly-letter-art {
+    animation: jelly-reveal-fallback 3s step-end both;
+  }
+}
+
+@keyframes jelly-reveal-fallback {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .jelly-has-canvas canvas {
   visibility: visible;
 }
@@ -117,3 +136,4 @@
     width: calc(100% + 32px);
   }
 }
+
