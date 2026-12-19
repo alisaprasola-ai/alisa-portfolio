@@ -1,7 +1,100 @@
+.theme-transition {
+  --theme-sweep-start: 52px;
+  --theme-sweep-end: -29px;
+  position: relative;
+  height: clamp(145px, 24vh, 222px);
+  height: clamp(145px, 24svh, 222px);
+  margin-top: clamp(24px, 3.5vw, 46px);
+  overflow: hidden;
+  isolation: isolate;
+  scroll-margin-top: 22vh;
+}
+
+.theme-sweep {
+  --theme-shape: ellipse(98% 83% at 51% 99%);
+  position: absolute;
+  inset: 0 0 -100px;
+  transform: translateY(-12px);
+}
+
+.theme-sweep::before,
+.theme-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--theme-shape);
+}
+
+.theme-sweep::before {
+  background: linear-gradient(104deg, #fb3a92 1%, #ff924f 22%, #ffd848 35%, #b8f62b 47%, #14dfbe 59%, #369afa 73%, #8749f4 86%, #f545a7 100%);
+  background-size: 140% 100%;
+  background-position: 52% 0;
+  transform: translateY(-9px);
+}
+
+.theme-sweep::after {
+  background:
+    radial-gradient(ellipse 44% 35% at 18% 25%, rgb(255 72 129 / 0.18), transparent),
+    radial-gradient(ellipse 41% 33% at 82% 25%, rgb(110 108 255 / 0.21), transparent),
+    #000;
+}
+
+@supports (clip-path: shape(from 0 0, line to 100% 0, line to 0 100%, close)) {
+  .theme-sweep {
+    --theme-shape: shape(
+      from 0 34%,
+      curve to 33% 39% with 11% 24% / 23% 43%,
+      curve to 66% 23% with 45% 35% / 54% 24%,
+      curve to 100% 31% with 78% 22% / 91% 35%,
+      line to 100% 100%,
+      line to 0 100%,
+      close
+    );
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 60%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .theme-transition {
+      view-timeline-name: --theme-in-view;
+    }
+
+    .theme-sweep {
+      animation: theme-sweep-rise linear both;
+      animation-timeline: --theme-in-view;
+      animation-range: entry 8% cover 60%;
+    }
+
+    .theme-sweep::before {
+      animation: theme-sweep-color linear both;
+      animation-timeline: --theme-in-view;
+      animation-range: entry 8% cover 60%;
+    }
+  }
+}
+
+@keyframes theme-sweep-rise {
+  from { transform: translateY(var(--theme-sweep-start)); }
+  to { transform: translateY(var(--theme-sweep-end)); }
+}
+
+@keyframes theme-sweep-color {
+  from { background-position: 100% 0; transform: translateY(-11px); }
+  to { background-position: 0 0; transform: translateY(-5px); }
+}
+
+@media (max-width: 600px) {
+  .theme-transition {
+    --theme-sweep-start: 34px;
+    --theme-sweep-end: -17px;
+    height: clamp(120px, 18vh, 160px);
+    height: clamp(120px, 18svh, 160px);
+  }
+}
+
 .career {
   --career-muted: #aaa;
   --career-line: #3d3d3d;
-  margin-top: clamp(50px, 7vw, 104px);
   background: #000;
   color: #f5f5f5;
 }
