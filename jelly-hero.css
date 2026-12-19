@@ -21,7 +21,7 @@
   position: relative;
   width: min(100%, 68rem);
   aspect-ratio: var(--atlas-width) / var(--atlas-height);
-  margin: 0 auto clamp(30px, 4.7vw, 62px);
+  margin: 0 auto clamp(15px, 2.35vw, 31px);
   isolation: isolate;
 }
 
