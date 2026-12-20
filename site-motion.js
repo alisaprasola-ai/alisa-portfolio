@@ -6,6 +6,7 @@
   const projects = document.querySelector('.home-projects');
   const experience = document.querySelector('.career');
   const menu = header.querySelector('.nav-toggle');
+  const projectsMenu = header.querySelector('.portfolio-projects');
   const caseNav = document.querySelector('.case-sidebar nav');
   const sectionNav = caseNav || header.querySelector('.header-nav');
   const sections = Array.from(sectionNav?.querySelectorAll('a[href^="#"]') || [])
@@ -32,7 +33,7 @@
     header.dataset.headerTone = overScene ? 'scene' : overExperience ? 'dark' : 'light';
     header.toggleAttribute('data-header-scrolled', y > 12);
 
-    const menuOpen = menu?.getAttribute('aria-expanded') === 'true';
+    const menuOpen = projectsMenu?.open || menu?.getAttribute('aria-expanded') === 'true';
     if (reducedMotion.matches || y <= height || menuOpen || header.contains(document.activeElement)) {
       header.removeAttribute('data-header-hidden');
       accumulated = 0;

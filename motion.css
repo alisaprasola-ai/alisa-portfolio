@@ -115,7 +115,7 @@
     transition: background-color 240ms ease, box-shadow 240ms ease;
   }
 
-  .header[data-header-hidden]:not(:focus-within):not(:has(.nav-toggle[aria-expanded="true"])) {
+  .header[data-header-hidden]:not(:focus-within):not(:has(.nav-toggle[aria-expanded="true"], .portfolio-projects[open])) {
     translate: 0 calc(-100% - 12px);
     opacity: 0;
     pointer-events: none;
