@@ -339,13 +339,14 @@
   position: absolute;
   inset: 0 0 auto;
   block-size: max(620px, 100svh);
-  transform-origin: 50% 45%;
+  transform-origin: 50% 91%;
 }
 
 .drift-copy {
   position: absolute;
   z-index: 3;
-  inset: clamp(96px, 12svh, 148px) 5% auto;
+  inset: calc(max(620px, 100svh) / 2) 5% auto;
+  translate: 0 -50%;
   max-inline-size: 980px;
   margin-inline: auto;
   text-align: center;
@@ -364,7 +365,7 @@
 
 .drift-copy h1 {
   margin: 0;
-  font-size: clamp(40px, 4.75vw, 74px);
+  font-size: clamp(36px, min(4.75vw, 7.2svh), 74px);
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -.045em;
@@ -450,7 +451,6 @@
 }
 
 .drift-setting,
-.drift-close,
 .drift-viewport::before {
   position: absolute;
   inset: 0;
@@ -464,15 +464,6 @@
   transform-origin: 50% 45%;
 }
 
-.drift-close {
-  display: block;
-  object-fit: cover;
-  object-position: 42% 47%;
-  transform-origin: 50% 45%;
-  z-index: 3;
-  opacity: 0;
-}
-
 .drift-viewport::before {
   content: '';
   background: linear-gradient(180deg, #1725369c, #19283836 17%, transparent 40%, transparent 78%, #251f2433);
@@ -481,13 +472,13 @@
 }
 
 .drift-car {
-  --road-depth: 37svh;
+  --road-depth: 61svh;
   position: absolute;
   z-index: 1;
   isolation: isolate;
   inset-block-start: 45%;
   inset-inline-start: 50%;
-  inline-size: min(76vw, 128svh);
+  inline-size: min(66vw, 92svh);
   transform: translate(calc(-48% + 7vw), calc(-87% + .8 * var(--road-depth))) scale(.8);
   /* Keep the front tire's ground contact fixed as the car changes scale. */
   transform-origin: 48% 87%;
@@ -573,11 +564,37 @@
   opacity: 0;
 }
 
-@media (max-width: 600px) {
-  .drift-copy {
-    inset-block-start: clamp(88px, 12svh, 120px);
-  }
+.drift-points {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
 
+.drift-points span {
+  --point-size: 2px;
+  --point-lane: 0svh;
+  position: absolute;
+  inset: 84% auto auto 6%;
+  inline-size: var(--point-size);
+  block-size: var(--point-size);
+  border-radius: 50%;
+  background: #fff8f3;
+  box-shadow: 0 0 7px 2px #ffd6d587, 0 0 14px #ffc3d370;
+  opacity: 0;
+}
+
+.drift-points span:nth-child(3n + 1) {
+  --point-size: 4px;
+  --point-lane: .6svh;
+}
+
+.drift-points span:nth-child(3n + 2) {
+  --point-size: 3px;
+  --point-lane: -1svh;
+}
+
+@media (max-width: 600px) {
   .drift-copy h1 {
     font-size: clamp(32px, 8.3vw, 46px);
   }
@@ -596,8 +613,8 @@
   }
 
   .drift-car {
-    --road-depth: 29svh;
-    inline-size: 112vw;
+    --road-depth: 57svh;
+    inline-size: 104vw;
   }
 }
 
@@ -624,7 +641,7 @@
     }
 
     .drift-copy {
-      inset-block-start: clamp(54px, 6.5svh, 96px);
+      inset-block-start: 50%;
       animation-name: drift-copy-reveal;
     }
 
@@ -659,6 +676,14 @@
         contain calc(62% + var(--word) * .46%);
     }
 
+    .drift-points span {
+      animation: drift-point-run auto linear both;
+      animation-timeline: --drift;
+      animation-range:
+        contain calc(78% + var(--point) * .58%)
+        contain calc(94% + var(--point) * .58%);
+    }
+
     .drift-car {
       animation-name: drift-arrival;
     }
@@ -675,17 +700,12 @@
       animation-name: drift-camera;
     }
 
-    .drift-close {
-      animation-name: drift-portrait;
-    }
-
     .drift-smoke {
       animation-name: drift-smoke;
     }
 
     .drift-car,
     .drift-setting,
-    .drift-close,
     .drift-world,
     .drift-statement,
     .drift-smoke,
@@ -736,7 +756,7 @@
 
 @keyframes drift-reframe {
   0%, 46% { transform: none; }
-  84%, 100% { transform: translateY(7svh) scale(1.17); }
+  84%, 100% { transform: scale(1.08); }
 }
 
 @keyframes drift-smoke {
@@ -746,10 +766,12 @@
   44%, 100% { opacity: 0; transform: translate(-20%, -19%) scale(1.28); }
 }
 
-@keyframes drift-portrait {
-  0%, 89% { opacity: 0; transform: scale(1.015); }
-  98% { opacity: 1; }
-  100% { opacity: 1; transform: scale(1.09); }
+@keyframes drift-point-run {
+  0% { opacity: 0; transform: translate(0, calc(3svh + var(--point-lane))) scale(.55); }
+  18% { opacity: .94; transform: translate(16vw, calc(1svh + var(--point-lane))) scale(1); }
+  50% { opacity: .88; transform: translate(45vw, calc(-4.5svh + var(--point-lane))) scale(.95); }
+  81% { opacity: .68; transform: translate(73vw, calc(-2.8svh + var(--point-lane))) scale(.72); }
+  100% { opacity: 0; transform: translate(86vw, calc(1svh + var(--point-lane))) scale(.45); }
 }
 
 @keyframes drift-copy-reveal {
