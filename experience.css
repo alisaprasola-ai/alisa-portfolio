@@ -372,7 +372,7 @@
 }
 
 .drift-statement {
-  --statement-top: clamp(104px, 16svh, 165px);
+  --statement-top: clamp(74px, 10svh, 134px);
   position: relative;
   z-index: 3;
   margin-block-start: max(620px, 100svh);
@@ -587,7 +587,7 @@
   }
 
   .drift-statement {
-    --statement-top: clamp(70px, 13svh, 115px);
+    --statement-top: clamp(64px, 10svh, 102px);
   }
 
   .drift-statement p {
@@ -645,8 +645,8 @@
       content: '';
       position: absolute;
       z-index: -1;
-      inset: -42% -8% -22%;
-      background: radial-gradient(ellipse at 50% 45%, #142131d9, #1622319e 51%, transparent 77%);
+      inset: -52% -13% -46%;
+      background: radial-gradient(ellipse closest-side, #142131d9, #162231a8 68%, transparent);
       pointer-events: none;
     }
 
