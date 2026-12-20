@@ -437,6 +437,16 @@
   outline-offset: 4px;
 }
 
+.drift-actions .button:hover {
+  background: #fff0f2;
+  border-color: #fff0f2;
+}
+
+.drift-actions .drift-contact:hover {
+  background: #49324bdd;
+  border-color: #fff;
+}
+
 .home-projects {
   position: relative;
   z-index: 2;
@@ -564,6 +574,7 @@
   opacity: 0;
 }
 
+.drift-trail,
 .drift-points {
   position: absolute;
   z-index: 2;
@@ -571,27 +582,37 @@
   pointer-events: none;
 }
 
-.drift-points span {
-  --point-size: 2px;
-  --point-lane: 0svh;
+.drift-trail {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.drift-points::before {
+  --grid-step: clamp(15px, 2.05vw, 32px);
+  content: '';
   position: absolute;
-  inset: 84% auto auto 6%;
-  inline-size: var(--point-size);
-  block-size: var(--point-size);
-  border-radius: 50%;
-  background: #fff8f3;
-  box-shadow: 0 0 7px 2px #ffd6d587, 0 0 14px #ffc3d370;
+  inset: -14% -11%;
+  background: radial-gradient(circle, #fff2e7 0 1px, #ffdce4a8 1.4px, transparent 2.2px)
+    0 0 / var(--grid-step) var(--grid-step);
+  mask-image:
+    linear-gradient(121deg, transparent 25%, #000 34%, transparent 40%, transparent 43%, #000 49%, transparent 56%),
+    linear-gradient(180deg, transparent 9%, #000 29%, #000 71%, transparent 96%);
+  mask-composite: intersect;
   opacity: 0;
 }
 
-.drift-points span:nth-child(3n + 1) {
-  --point-size: 4px;
-  --point-lane: .6svh;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .drift-actions .button {
+    transition: background-color .2s ease, border-color .2s ease, translate .24s ease;
+  }
 
-.drift-points span:nth-child(3n + 2) {
-  --point-size: 3px;
-  --point-lane: -1svh;
+  .drift-actions .button:hover {
+    translate: 0 -2px;
+  }
+
+  .drift-actions .button:active {
+    translate: 0 1px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -638,6 +659,14 @@
 
     .home-projects {
       margin-block-start: -36svh;
+      animation: drift-project-entry auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 23%;
+    }
+
+    .home-projects:focus-within,
+    .home-projects:has(#work:target) {
+      animation: none;
     }
 
     .drift-copy {
@@ -676,12 +705,10 @@
         contain calc(62% + var(--word) * .46%);
     }
 
-    .drift-points span {
-      animation: drift-point-run auto linear both;
+    .drift-points::before {
+      animation: drift-point-sweep auto linear both;
       animation-timeline: --drift;
-      animation-range:
-        contain calc(78% + var(--point) * .58%)
-        contain calc(94% + var(--point) * .58%);
+      animation-range: contain 77% contain 98%;
     }
 
     .drift-car {
@@ -766,12 +793,21 @@
   44%, 100% { opacity: 0; transform: translate(-20%, -19%) scale(1.28); }
 }
 
-@keyframes drift-point-run {
-  0% { opacity: 0; transform: translate(0, calc(3svh + var(--point-lane))) scale(.55); }
-  18% { opacity: .94; transform: translate(16vw, calc(1svh + var(--point-lane))) scale(1); }
-  50% { opacity: .88; transform: translate(45vw, calc(-4.5svh + var(--point-lane))) scale(.95); }
-  81% { opacity: .68; transform: translate(73vw, calc(-2.8svh + var(--point-lane))) scale(.72); }
-  100% { opacity: 0; transform: translate(86vw, calc(1svh + var(--point-lane))) scale(.45); }
+@keyframes drift-point-sweep {
+  0% { opacity: 0; transform: translate(-18%, 20%); }
+  28% { opacity: .52; transform: translate(-11%, 9%); }
+  57% { opacity: .82; transform: translate(2%, -4%); }
+  78% { opacity: .4; transform: translate(16%, -12%); }
+  100% { opacity: 0; transform: translate(27%, -19%); }
+}
+
+@keyframes drift-project-entry {
+  from {
+    clip-path: inset(0 clamp(14px, 3.1vw, 44px) 0 round clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 round clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0);
+  }
 }
 
 @keyframes drift-copy-reveal {
