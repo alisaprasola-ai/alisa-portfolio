@@ -20,6 +20,7 @@
   toggle.addEventListener('click', () => {
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
+  header.querySelector('.portfolio-contact')?.addEventListener('click', () => setOpen(false));
   nav.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
