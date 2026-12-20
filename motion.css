@@ -1,0 +1,191 @@
+:root {
+  --motion-ease: cubic-bezier(.2, .68, .32, 1);
+  --motion-header-height: 80px;
+  scroll-padding-block-start: calc(var(--motion-header-height) + 12px);
+}
+
+.header[data-motion-header] {
+  z-index: 6;
+  isolation: isolate;
+}
+
+.home-header[data-motion-header] {
+  position: fixed;
+}
+
+.case-page .header[data-motion-header] {
+  position: sticky;
+  inset-block-start: 0;
+}
+
+.header[data-motion-header]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0 0 18px 18px;
+  pointer-events: none;
+}
+
+.header[data-header-scrolled]::before {
+  background: var(--header-surface, #fffffff2);
+  box-shadow: 0 1px 0 var(--header-divider, #07152214);
+  backdrop-filter: blur(13px);
+}
+
+.header[data-header-tone="scene"],
+.header[data-header-tone="dark"] {
+  --header-surface: #171925dc;
+  --header-divider: #ffffff19;
+}
+
+.home-header[data-header-tone="light"] {
+  color: var(--ink);
+}
+
+.home-header[data-header-tone="light"] .identity small {
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .home-header[data-header-tone="light"] .header-nav {
+    color: var(--ink);
+  }
+}
+
+.header-nav a[aria-current="location"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+}
+
+.case-sidebar {
+  inset-block-start: calc(var(--motion-header-height) + var(--site-stack-gap));
+}
+
+.case-sidebar nav a[href^="#"] {
+  position: relative;
+  padding-inline-start: 13px;
+}
+
+.case-sidebar nav a[href^="#"]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: .6em;
+  inset-inline-start: 0;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  scale: .45;
+}
+
+.case-sidebar nav a[aria-current="location"] {
+  color: var(--ink);
+}
+
+.case-sidebar nav a[aria-current="location"]::before {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: portfolio-page-out 160ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: portfolio-page-in 340ms var(--motion-ease) both;
+  }
+
+  .header[data-motion-header] {
+    transition: translate 320ms var(--motion-ease), opacity 220ms ease;
+  }
+
+  .header[data-motion-header]::before {
+    transition: background-color 240ms ease, box-shadow 240ms ease;
+  }
+
+  .header[data-header-hidden]:not(:focus-within):not(:has(.nav-toggle[aria-expanded="true"])) {
+    translate: 0 calc(-100% - 12px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .case-sidebar nav a {
+    transition: color 220ms ease;
+  }
+
+  .case-sidebar nav a[href^="#"]::before {
+    transition: opacity 220ms ease, scale 270ms var(--motion-ease);
+  }
+
+  .project-visual img,
+  .text-cover-content {
+    transition: scale 480ms var(--motion-ease);
+  }
+
+  @media (hover: hover) {
+    .project-link:hover .project-visual img,
+    .project-link:hover .text-cover-content {
+      scale: 1.035;
+    }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 50%) {
+    :is(.work, .other-projects-grid) > .project-card {
+      animation: portfolio-card-in auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 58%;
+    }
+
+    .case-section h2,
+    .case-artwork,
+    .career .tools-section {
+      animation: portfolio-content-in auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 1% entry 65%;
+    }
+
+    :is(.work, .other-projects-grid) > .project-card:focus-within,
+    .case-section:target h2,
+    .case-artwork:focus-within,
+    .career .tools-section:focus-within {
+      animation: none;
+    }
+
+    @media (min-width: 768px) {
+      :is(.work, .other-projects-grid) > .project-card:nth-child(even) {
+        animation-range: entry 9% entry 66%;
+      }
+    }
+  }
+}
+
+@keyframes portfolio-page-out {
+  to { opacity: 0; transform: translateY(-7px); }
+}
+
+@keyframes portfolio-page-in {
+  from { opacity: .36; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes portfolio-card-in {
+  from { opacity: .72; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes portfolio-content-in {
+  from { opacity: .7; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
