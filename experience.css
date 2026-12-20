@@ -1,39 +1,223 @@
+.theme-transition,
+.theme-transition + .career {
+  --theme-space: clamp(110px, 14vw, 200px);
+}
+
 .theme-transition {
-  --theme-space: clamp(150px, 17vw, 232px);
   display: flow-root;
-  position: relative;
-  isolation: isolate;
   margin-block-start: 34px;
-  scroll-margin-top: 34vh;
+  scroll-margin-top: clamp(18px, 6vh, 64px);
 }
 
 .theme-transition .many-more {
-  margin: 0 20px;
+  margin: 0 20px var(--theme-space);
 }
 
-.theme-transition::after {
-  content: '';
+.theme-transition + .career {
+  padding-block-start: var(--theme-space);
+}
+
+.drift-scene {
+  background: #000;
+  border-radius: clamp(18px, 3vw, 42px) clamp(18px, 3vw, 42px) 0 0;
+}
+
+.drift-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: clamp(300px, 63svh, 660px);
+  border-radius: inherit;
+}
+
+.drift-setting,
+.drift-close,
+.drift-viewport::before,
+.drift-viewport::after {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.drift-setting {
   display: block;
-  block-size: calc(var(--theme-space) * 2);
+  object-fit: cover;
+  transform-origin: 49% 65%;
 }
 
-.theme-transition::before {
+.drift-close {
+  display: block;
+  object-fit: cover;
+  object-position: 42% 47%;
+  transform-origin: 50% 45%;
+  z-index: 3;
+  opacity: 0;
+}
+
+.drift-viewport::before {
   content: '';
+  background: linear-gradient(180deg, transparent 62%, #000 100%);
+  z-index: 2;
+}
+
+.drift-viewport::after {
+  content: '';
+  background: #000;
+  opacity: 0;
+  z-index: 4;
+}
+
+.drift-car {
+  --drift-push-x: 22vw;
+  --drift-push-y: 21%;
   position: absolute;
   z-index: 1;
-  inset: calc(100% - var(--theme-space)) 0 -1px;
-  border-radius: clamp(24px, 3.2vw, 48px) clamp(24px, 3.2vw, 48px) 0 0;
-  background: #000;
-  pointer-events: none;
+  inset-block-start: 72%;
+  inset-inline-start: 50%;
+  inline-size: min(82vw, 136svh);
+  transform: translate(-50%, -72%);
+  transform-origin: 47% 57%;
+}
+
+.drift-car::before {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: 73% 11% 11%;
+  background: radial-gradient(ellipse, #030206d9, transparent 69%);
+  transform: rotate(-3deg);
+}
+
+.drift-car img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.drift-smoke {
+  position: absolute;
+  inset: 44% auto auto 3%;
+  inline-size: min(85vw, 850px);
+  block-size: 37%;
+  background:
+    radial-gradient(ellipse at 63% 68%, #ac9bb6a1 0, #b3a3ba5c 18%, transparent 47%),
+    radial-gradient(ellipse at 39% 62%, #a495b991 0, #b0a3b43d 30%, transparent 53%),
+    radial-gradient(ellipse at 75% 40%, #ded2e49e 0, #aaa0b342 23%, transparent 44%);
+  filter: blur(clamp(8px, 1.4vw, 24px));
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .theme-transition {
+    margin-block-start: 25px;
+  }
+
+  .drift-car {
+    --drift-push-x: 35vw;
+    --drift-push-y: 3%;
+    inset-block-start: 62%;
+    inline-size: 124vw;
+  }
+
+  .drift-smoke {
+    inline-size: 125vw;
+    inset-inline-start: -30%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .theme-transition .many-more {
-    position: sticky;
-    top: 37vh;
-    top: 37svh;
-  }
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .drift-scene {
+      min-block-size: 204svh;
+      view-timeline-name: --drift;
+    }
 
+    .drift-viewport {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100svh;
+    }
+
+    .drift-car {
+      animation-name: drift-arrival;
+    }
+
+    .drift-setting {
+      animation-name: drift-camera;
+    }
+
+    .drift-close {
+      animation-name: drift-portrait;
+    }
+
+    .drift-smoke {
+      animation-name: drift-smoke;
+    }
+
+    .drift-viewport::after {
+      animation-name: drift-to-black;
+    }
+
+    .drift-car,
+    .drift-setting,
+    .drift-close,
+    .drift-smoke,
+    .drift-viewport::after {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --drift;
+      animation-range: contain;
+    }
+  }
+}
+
+@keyframes drift-arrival {
+  0% {
+    transform: translate(calc(-50% - 48vw), calc(-72% - 17svh)) scale(.3) rotate(-9deg) perspective(1100px) rotateY(20deg);
+  }
+  22% {
+    transform: translate(calc(-50% - 27vw), calc(-72% - 11svh)) scale(.48) rotate(-6deg) perspective(1100px) rotateY(12deg);
+  }
+  44% {
+    transform: translate(calc(-50% + 9vw), calc(-72% - 1svh)) scale(.87) rotate(-6deg) perspective(1100px) rotateY(-25deg);
+    animation-timing-function: cubic-bezier(.17, .66, .24, 1);
+  }
+  65% {
+    transform: translate(-50%, -72%) scale(1.02) rotate(0deg) perspective(1100px) rotateY(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--drift-push-x)), calc(-72% + var(--drift-push-y))) scale(1.72) rotate(0deg) perspective(1100px) rotateY(0deg);
+  }
+}
+
+@keyframes drift-camera {
+  0% { transform: scale(1); }
+  65% { transform: scale(1.06); animation-timing-function: ease-in-out; }
+  100% { transform: scale(1.38); }
+}
+
+@keyframes drift-smoke {
+  0%, 24% { opacity: 0; transform: translate(-16%, 0) scale(.58); }
+  47% { opacity: .84; transform: translate(1%, 0) scale(1); }
+  71% { opacity: .44; transform: translate(-7%, -13%) scale(1.19); }
+  92%, 100% { opacity: 0; transform: translate(-19%, -24%) scale(1.32); }
+}
+
+@keyframes drift-portrait {
+  0%, 71% { opacity: 0; transform: scale(1.04); }
+  84% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1.13); }
+}
+
+@keyframes drift-to-black {
+  0%, 88% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 50%) {
     .work > .project-card {
       animation: project-enter ease-out both;
@@ -72,13 +256,6 @@
 @keyframes bio-enter {
   from { opacity: 0.6; filter: blur(3px); transform: translateY(9px); }
   to { opacity: 1; filter: none; transform: none; }
-}
-
-@media (max-width: 600px) {
-  .theme-transition {
-    --theme-space: 110px;
-    margin-block-start: 25px;
-  }
 }
 
 .career {
