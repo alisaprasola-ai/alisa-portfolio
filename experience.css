@@ -91,11 +91,15 @@
 }
 
 .career-profile {
-  display: grid;
-  grid-template-columns: 10.75rem minmax(0, 1fr);
-  align-items: start;
-  gap: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 28px);
   margin-bottom: clamp(42px, 6.1vw, 78px);
+}
+
+.career-profile-photo {
+  width: min(56%, 10.75rem);
 }
 
 .career-profile .portrait {
@@ -109,6 +113,7 @@
 
 .career-bio {
   display: grid;
+  width: min(100%, 64ch);
   gap: 13px;
   color: #d4d4d4;
 }
@@ -345,15 +350,6 @@
 @media (max-width: 600px) {
   .career-inner {
     width: calc(100% - 36px);
-  }
-
-  .career-profile {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .career-profile-photo {
-    width: min(56%, 10.75rem);
   }
 }
 
