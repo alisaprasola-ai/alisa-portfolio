@@ -9,15 +9,6 @@
   isolation: isolate;
 }
 
-.home-header[data-motion-header] {
-  position: fixed;
-}
-
-.case-page .header[data-motion-header] {
-  position: sticky;
-  inset-block-start: 0;
-}
-
 .header[data-motion-header]::before {
   content: '';
   position: absolute;
@@ -107,18 +98,8 @@
     animation: portfolio-page-in 340ms var(--motion-ease) both;
   }
 
-  .header[data-motion-header] {
-    transition: translate 320ms var(--motion-ease), opacity 220ms ease;
-  }
-
   .header[data-motion-header]::before {
     transition: background-color 240ms ease, box-shadow 240ms ease;
-  }
-
-  .header[data-header-hidden]:not(:focus-within):not(:has(.nav-toggle[aria-expanded="true"], .portfolio-projects[open])) {
-    translate: 0 calc(-100% - 12px);
-    opacity: 0;
-    pointer-events: none;
   }
 
   .case-sidebar nav a {

@@ -5,7 +5,8 @@
   --contact-fill: #2b202c;
   --contact-ink: #fff7f6;
   display: block;
-  position: relative;
+  position: sticky;
+  inset-block-start: 0;
   z-index: 6;
   isolation: isolate;
   inline-size: 100%;
@@ -18,7 +19,7 @@
 }
 
 .header.portfolio-header.home-header {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
 }
 
@@ -29,10 +30,6 @@
   --contact-fill: #fff6f4;
   --contact-ink: #322332;
   color: var(--header-ink);
-}
-
-.header.portfolio-header.home-header[data-motion-header] {
-  position: fixed;
 }
 
 .portfolio-header[data-motion-header]::before {
@@ -122,7 +119,6 @@
   display: inline-flex;
   align-items: center;
   justify-self: end;
-  gap: 12px;
   min-block-size: 44px;
   padding: 0 16px;
   border: 1px solid transparent;
@@ -139,10 +135,6 @@
   background: transparent;
   border-color: currentColor;
   color: var(--header-ink);
-}
-
-.portfolio-contact-arrow {
-  line-height: 1;
 }
 
 .portfolio-brand:focus-visible,
@@ -252,7 +244,6 @@
   }
 
   .portfolio-contact {
-    gap: 7px;
     padding-inline: 12px;
   }
 
