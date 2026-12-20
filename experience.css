@@ -1,224 +1,39 @@
-.theme-transition,
-.theme-transition + .career {
-  --theme-space: clamp(110px, 14vw, 200px);
-}
-
 .theme-transition {
+  --theme-space: clamp(150px, 17vw, 232px);
   display: flow-root;
+  position: relative;
+  isolation: isolate;
   margin-block-start: 34px;
-  scroll-margin-top: clamp(18px, 6vh, 64px);
+  scroll-margin-top: 34vh;
 }
 
 .theme-transition .many-more {
-  margin: 0 20px var(--theme-space);
+  margin: 0 20px;
 }
 
-.theme-transition + .career {
-  padding-block-start: var(--theme-space);
-}
-
-.drift-scene {
-  background: #000;
-  border-radius: clamp(18px, 3vw, 42px) clamp(18px, 3vw, 42px) 0 0;
-}
-
-.drift-viewport {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  block-size: clamp(300px, 63svh, 660px);
-  border-radius: inherit;
-}
-
-.drift-setting,
-.drift-close,
-.drift-viewport::before,
-.drift-viewport::after {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-}
-
-.drift-setting {
-  display: block;
-  object-fit: cover;
-  transform-origin: 49% 65%;
-}
-
-.drift-close {
-  display: block;
-  object-fit: cover;
-  object-position: 42% 47%;
-  transform-origin: 50% 45%;
-  z-index: 3;
-  opacity: 0;
-}
-
-.drift-viewport::before {
+.theme-transition::after {
   content: '';
-  background: linear-gradient(180deg, transparent 62%, #000 100%);
-  z-index: 2;
+  display: block;
+  block-size: calc(var(--theme-space) * 2);
 }
 
-.drift-viewport::after {
+.theme-transition::before {
   content: '';
-  background: #000;
-  opacity: 0;
-  z-index: 4;
-}
-
-.drift-car {
-  --drift-push-x: 22vw;
-  --drift-push-y: 21%;
   position: absolute;
   z-index: 1;
-  inset-block-start: 72%;
-  inset-inline-start: 50%;
-  inline-size: min(82vw, 136svh);
-  transform: translate(-50%, -72%);
-  transform-origin: 47% 57%;
-}
-
-.drift-car::before {
-  position: absolute;
-  content: '';
-  z-index: -1;
-  inset: 73% 11% 11%;
-  background: radial-gradient(ellipse, #030206d9, transparent 69%);
-  transform: rotate(-3deg);
-}
-
-.drift-car img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-
-.drift-smoke {
-  position: absolute;
-  inset: 48% auto auto -22%;
-  inline-size: min(75vw, 800px);
-  block-size: 37%;
-  background:
-    radial-gradient(ellipse at 63% 68%, #c5b9cdcb 0, #b3a3ba73 16%, transparent 43%),
-    radial-gradient(ellipse at 39% 62%, #b6a8c09c 0, #b0a3b449 25%, transparent 53%),
-    radial-gradient(ellipse at 71% 45%, #ded2e4a8 0, #aaa0b34d 21%, transparent 43%);
-  filter: blur(clamp(7px, 1vw, 16px));
-  opacity: 0;
-}
-
-@media (max-width: 600px) {
-  .theme-transition {
-    margin-block-start: 25px;
-  }
-
-  .drift-car {
-    --drift-push-x: 35vw;
-    --drift-push-y: 3%;
-    inset-block-start: 62%;
-    inline-size: 124vw;
-  }
-
-  .drift-smoke {
-    inline-size: 125vw;
-    inset-inline-start: -52%;
-    inset-block-start: 49%;
-  }
+  inset: calc(100% - var(--theme-space)) 0 -1px;
+  border-radius: clamp(24px, 3.2vw, 48px) clamp(24px, 3.2vw, 48px) 0 0;
+  background: #000;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: contain) {
-    .drift-scene {
-      min-block-size: 204svh;
-      view-timeline-name: --drift;
-    }
-
-    .drift-viewport {
-      position: sticky;
-      inset-block-start: 0;
-      block-size: 100svh;
-    }
-
-    .drift-car {
-      animation-name: drift-arrival;
-    }
-
-    .drift-setting {
-      animation-name: drift-camera;
-    }
-
-    .drift-close {
-      animation-name: drift-portrait;
-    }
-
-    .drift-smoke {
-      animation-name: drift-smoke;
-    }
-
-    .drift-viewport::after {
-      animation-name: drift-to-black;
-    }
-
-    .drift-car,
-    .drift-setting,
-    .drift-close,
-    .drift-smoke,
-    .drift-viewport::after {
-      animation-duration: auto;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-      animation-timeline: --drift;
-      animation-range: contain;
-    }
+  .theme-transition .many-more {
+    position: sticky;
+    top: 37vh;
+    top: 37svh;
   }
-}
 
-@keyframes drift-arrival {
-  0% {
-    transform: translate(calc(-50% - 48vw), calc(-72% - 17svh)) scale(.3) rotate(-9deg) perspective(1100px) rotateY(20deg);
-  }
-  22% {
-    transform: translate(calc(-50% - 27vw), calc(-72% - 11svh)) scale(.48) rotate(-6deg) perspective(1100px) rotateY(12deg);
-  }
-  44% {
-    transform: translate(calc(-50% + 9vw), calc(-72% - 1svh)) scale(.87) rotate(-6deg) perspective(1100px) rotateY(-25deg);
-    animation-timing-function: cubic-bezier(.17, .66, .24, 1);
-  }
-  65% {
-    transform: translate(-50%, -72%) scale(1.02) rotate(0deg) perspective(1100px) rotateY(0deg);
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: translate(calc(-50% + var(--drift-push-x)), calc(-72% + var(--drift-push-y))) scale(1.72) rotate(0deg) perspective(1100px) rotateY(0deg);
-  }
-}
-
-@keyframes drift-camera {
-  0% { transform: scale(1); }
-  65% { transform: scale(1.06); animation-timing-function: ease-in-out; }
-  100% { transform: scale(1.38); }
-}
-
-@keyframes drift-smoke {
-  0%, 24% { opacity: 0; transform: translate(-16%, 0) scale(.58); }
-  47% { opacity: .84; transform: translate(1%, 0) scale(1); }
-  71% { opacity: .44; transform: translate(-7%, -13%) scale(1.19); }
-  92%, 100% { opacity: 0; transform: translate(-19%, -24%) scale(1.32); }
-}
-
-@keyframes drift-portrait {
-  0%, 71% { opacity: 0; transform: scale(1.04); }
-  84% { opacity: 1; }
-  100% { opacity: 1; transform: scale(1.13); }
-}
-
-@keyframes drift-to-black {
-  0%, 88% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 50%) {
     .work > .project-card {
       animation: project-enter ease-out both;
@@ -257,6 +72,13 @@
 @keyframes bio-enter {
   from { opacity: 0.6; filter: blur(3px); transform: translateY(9px); }
   to { opacity: 1; filter: none; transform: none; }
+}
+
+@media (max-width: 600px) {
+  .theme-transition {
+    --theme-space: 110px;
+    margin-block-start: 25px;
+  }
 }
 
 .career {
@@ -546,3 +368,318 @@
   }
 }
 
+.home-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  color: #fff;
+}
+
+.home-header .identity small {
+  color: #f0eaf5;
+}
+
+@media (min-width: 768px) {
+  .home-header .header-nav {
+    color: #fff;
+  }
+}
+
+.drift-scene {
+  background: #221d30;
+}
+
+.drift-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: max(620px, 100svh);
+}
+
+.drift-copy {
+  position: absolute;
+  z-index: 3;
+  inset: clamp(138px, 24svh, 260px) 5% auto;
+  max-inline-size: 980px;
+  margin-inline: auto;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 22px #120e27b3;
+}
+
+.drift-copy h1 {
+  margin: 0;
+  font-size: clamp(40px, 5.25vw, 80px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.drift-copy p {
+  max-inline-size: 36rem;
+  margin: clamp(14px, 2vw, 24px) auto 0;
+  color: #faf5fd;
+  font-size: clamp(15px, 1.43vw, 19px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.drift-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 19px;
+  text-shadow: none;
+}
+
+.drift-actions .button {
+  margin: 0;
+  min-block-size: 44px;
+  padding: 10px 19px;
+  border: 1px solid #ffffffa6;
+  background: #fff;
+  color: #171121;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.drift-actions .drift-contact {
+  color: #fff;
+  background: #241c37b3;
+}
+
+.drift-actions .button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.home-projects {
+  position: relative;
+  z-index: 2;
+  display: flow-root;
+  padding-block-start: clamp(38px, 6vw, 90px);
+  border-radius: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0;
+  background: #fff;
+}
+
+.home-projects .work {
+  margin-block-start: 0;
+}
+
+.drift-setting,
+.drift-close,
+.drift-viewport::before {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.drift-setting {
+  display: block;
+  object-fit: cover;
+  transform-origin: 49% 65%;
+}
+
+.drift-close {
+  display: block;
+  object-fit: cover;
+  object-position: 42% 47%;
+  transform-origin: 50% 45%;
+  z-index: 3;
+  opacity: 0;
+}
+
+.drift-viewport::before {
+  content: '';
+  background: linear-gradient(180deg, #1b142b94, #16112538 50%, transparent 74%, #16101b50);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.drift-car {
+  --drift-push-x: 22vw;
+  --drift-push-y: 21%;
+  --drift-start-y: -16svh;
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 72%;
+  inset-inline-start: 50%;
+  inline-size: min(82vw, 136svh);
+  transform: translate(-43%, -54%) scale(.75);
+  transform-origin: 47% 57%;
+}
+
+.drift-car::before {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: 73% 11% 11%;
+  background: radial-gradient(ellipse, #030206d9, transparent 69%);
+  transform: rotate(-3deg);
+}
+
+.drift-car img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.drift-smoke {
+  position: absolute;
+  inset: 48% auto auto -22%;
+  inline-size: min(75vw, 800px);
+  block-size: 37%;
+  background:
+    radial-gradient(ellipse at 63% 68%, #c5b9cdcb 0, #b3a3ba73 16%, transparent 43%),
+    radial-gradient(ellipse at 39% 62%, #b6a8c09c 0, #b0a3b449 25%, transparent 53%),
+    radial-gradient(ellipse at 71% 45%, #ded2e4a8 0, #aaa0b34d 21%, transparent 43%);
+  filter: blur(clamp(7px, 1vw, 16px));
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .drift-copy {
+    inset-block-start: clamp(98px, 17svh, 150px);
+  }
+
+  .drift-copy h1 {
+    font-size: clamp(32px, 8.3vw, 46px);
+  }
+
+  .drift-title-break {
+    display: none;
+  }
+
+  .drift-car {
+    --drift-push-x: 35vw;
+    --drift-push-y: 3%;
+    --drift-start-y: -8svh;
+    inset-block-start: 67%;
+    inline-size: 124vw;
+  }
+
+  .drift-smoke {
+    inline-size: 125vw;
+    inset-inline-start: -52%;
+    inset-block-start: 49%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .drift-scene {
+      min-block-size: 224svh;
+      view-timeline-name: --drift;
+    }
+
+    .drift-viewport {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100svh;
+    }
+
+    .home-projects {
+      margin-block-start: -36svh;
+    }
+
+    .drift-copy {
+      animation-name: drift-copy-out;
+    }
+
+    .drift-copy:focus-within {
+      animation: none;
+    }
+
+    .drift-copy > * {
+      animation: drift-copy-in 650ms ease-out backwards;
+    }
+
+    .drift-copy p {
+      animation-delay: 100ms;
+    }
+
+    .drift-actions {
+      animation-delay: 180ms;
+    }
+
+    .drift-car {
+      animation-name: drift-arrival;
+    }
+
+    .drift-setting {
+      animation-name: drift-camera;
+    }
+
+    .drift-close {
+      animation-name: drift-portrait;
+    }
+
+    .drift-smoke {
+      animation-name: drift-smoke;
+    }
+
+    .drift-car,
+    .drift-setting,
+    .drift-close,
+    .drift-smoke,
+    .drift-copy {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --drift;
+      animation-range: contain;
+    }
+  }
+}
+
+@keyframes drift-arrival {
+  0% {
+    transform: translate(calc(-50% - 35vw), calc(-72% + var(--drift-start-y))) scale(.32) rotate(-9deg) perspective(1100px) rotateY(20deg);
+  }
+  22% {
+    transform: translate(calc(-50% - 27vw), calc(-72% - 11svh)) scale(.48) rotate(-6deg) perspective(1100px) rotateY(12deg);
+  }
+  44% {
+    transform: translate(calc(-50% + 9vw), calc(-72% - 1svh)) scale(.87) rotate(-6deg) perspective(1100px) rotateY(-25deg);
+    animation-timing-function: cubic-bezier(.17, .66, .24, 1);
+  }
+  65% {
+    transform: translate(-50%, -72%) scale(1.02) rotate(0deg) perspective(1100px) rotateY(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--drift-push-x)), calc(-72% + var(--drift-push-y))) scale(1.72) rotate(0deg) perspective(1100px) rotateY(0deg);
+  }
+}
+
+@keyframes drift-camera {
+  0% { transform: scale(1); }
+  65% { transform: scale(1.06); animation-timing-function: ease-in-out; }
+  100% { transform: scale(1.38); }
+}
+
+@keyframes drift-smoke {
+  0%, 24% { opacity: 0; transform: translate(-16%, 0) scale(.58); }
+  47% { opacity: .84; transform: translate(1%, 0) scale(1); }
+  71% { opacity: .44; transform: translate(-7%, -13%) scale(1.19); }
+  92%, 100% { opacity: 0; transform: translate(-19%, -24%) scale(1.32); }
+}
+
+@keyframes drift-portrait {
+  0%, 71% { opacity: 0; transform: scale(1.04); }
+  84% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1.13); }
+}
+
+@keyframes drift-copy-in {
+  from { opacity: .2; filter: blur(7px); transform: translateY(12px); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+@keyframes drift-copy-out {
+  0%, 15% { opacity: 1; transform: none; visibility: visible; }
+  35%, 100% { opacity: 0; transform: translateY(-28px); visibility: hidden; }
+}
