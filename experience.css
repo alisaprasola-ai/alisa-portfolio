@@ -4,12 +4,17 @@
   position: relative;
   isolation: isolate;
   margin-block-start: 34px;
-  padding-block-end: calc(var(--theme-space) * 2);
   scroll-margin-top: 34vh;
 }
 
 .theme-transition .many-more {
   margin: 0 20px;
+}
+
+.theme-transition::after {
+  content: '';
+  display: block;
+  block-size: calc(var(--theme-space) * 2);
 }
 
 .theme-transition::before {
