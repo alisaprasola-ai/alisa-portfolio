@@ -1,0 +1,288 @@
+:root {
+  --site-width: 100rem;
+  --site-gutter: clamp(20px, 4vw, 60px);
+  --site-section-gap: clamp(72px, 11vw, 176px);
+  --site-content-gap: clamp(36px, 5vw, 72px);
+  --site-stack-gap: clamp(18px, 2vw, 28px);
+  --site-card-gap: clamp(16px, 2vw, 30px);
+  --site-type-display: clamp(2rem, 4.6vw, 4rem);
+  --site-type-lead: clamp(1.5rem, 3.32vw, 3.5rem);
+  --site-type-cover: clamp(1.5rem, 3.4vw, 3.5rem);
+  --site-type-section: clamp(1.5rem, 2.45vw, 2rem);
+  --site-type-item: clamp(1.125rem, 1.7vw, 1.375rem);
+  --site-type-body: 1rem;
+  --site-type-label: .875rem;
+  --site-line-body: 1.65;
+  --site-line-label: 1.45;
+}
+
+body {
+  font-size: var(--site-type-body);
+  line-height: var(--site-line-body);
+}
+
+.header,
+.work,
+.career-inner,
+.home-footer-inner,
+.case-layout,
+.case-page .footer {
+  inline-size: 100%;
+  max-inline-size: var(--site-width);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+.header {
+  column-gap: var(--site-stack-gap);
+}
+
+.header nav {
+  gap: var(--site-stack-gap);
+}
+
+.identity strong {
+  font-size: var(--site-type-body);
+  line-height: 1.3;
+}
+
+.identity small,
+.header nav,
+.drift-actions .button,
+.case-project-links .button,
+.case-summary .button,
+.project-status,
+.project-info li,
+.other-projects .project-info li,
+.text-cover-content > span,
+.text-cover-content > small,
+.other-projects .text-cover-content > span,
+.other-projects .text-cover-content > small,
+.career-dates,
+.career-place,
+.career-tags li,
+.career .tool-app-label,
+.tools-figma-note,
+.home-footer,
+.case-page .footer,
+.case-back,
+.case-sidebar nav,
+.case-section-label,
+.case-main .case-eyebrow,
+.case-summary dt {
+  font-size: var(--site-type-label);
+  line-height: var(--site-line-label);
+}
+
+.drift-copy {
+  inset-inline: var(--site-gutter);
+}
+
+.drift-copy h1,
+.case-main h1 {
+  font-size: var(--site-type-display);
+  line-height: 1.09;
+  letter-spacing: -.042em;
+  font-weight: 500;
+}
+
+.drift-copy h1 {
+  font-size: min(var(--site-type-display), max(2rem, 7.2svh));
+}
+
+.drift-statement {
+  padding-inline: var(--site-gutter);
+}
+
+.drift-statement p {
+  font-size: var(--site-type-lead);
+}
+
+.home-projects {
+  padding-block-start: var(--site-section-gap);
+}
+
+.work,
+.other-projects-grid {
+  gap: var(--site-card-gap);
+}
+
+.work > .project-card:last-child:nth-child(odd) {
+  max-inline-size: calc((100% - var(--site-card-gap)) / 2);
+}
+
+.project-info,
+.other-projects .project-info {
+  padding: 14px clamp(12px, 1.45vw, 20px) 16px;
+}
+
+.project-info h2,
+.other-projects .project-info h2,
+.other-projects .project-info h3,
+.career-role h3 {
+  font-size: var(--site-type-item);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.project-info h2,
+.other-projects .project-info h2,
+.other-projects .project-info h3 {
+  margin-block: 0 10px;
+}
+
+.project-info ul,
+.career-tags {
+  gap: 8px;
+}
+
+.project-info li,
+.career-tags li {
+  padding: 5px 10px;
+}
+
+.text-cover-content > strong,
+.other-projects .text-cover-content > strong {
+  font-size: var(--site-type-cover);
+}
+
+.case-project-links .button,
+.case-summary .button {
+  min-block-size: 44px;
+}
+
+.theme-transition {
+  --theme-space: var(--site-section-gap);
+  margin-block-start: var(--site-stack-gap);
+}
+
+.theme-transition .many-more {
+  margin-inline: var(--site-gutter);
+  font-size: var(--site-type-body);
+  line-height: var(--site-line-body);
+}
+
+.career-inner {
+  padding-block-end: var(--site-section-gap);
+}
+
+.career-timeline {
+  --career-step-gap: var(--site-content-gap);
+  max-inline-size: 64rem;
+}
+
+.career .tools-section {
+  margin-block-start: calc(var(--site-section-gap) / 2);
+  padding-block-start: calc(var(--site-section-gap) / 2);
+}
+
+.career .tools-section h3,
+.case-main h2 {
+  font-size: var(--site-type-section);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  margin-block: 0 var(--site-stack-gap);
+}
+
+.career .tools-app-grid,
+.career-meta {
+  margin-block-end: 12px;
+}
+
+.career-description,
+.career-responsibilities,
+.case-summary > p,
+.case-summary dd,
+.case-section > p,
+.case-highlights li,
+.release-note,
+.release-note p {
+  font-size: var(--site-type-body);
+  line-height: var(--site-line-body);
+}
+
+.home-footer {
+  padding-block: 0 var(--site-stack-gap);
+}
+
+.case-layout {
+  margin-block-start: var(--site-content-gap);
+  grid-template-columns: minmax(9rem, 11rem) minmax(0, 58rem);
+  gap: var(--site-content-gap);
+}
+
+.case-main h1 {
+  margin-block: 12px var(--site-stack-gap);
+}
+
+.case-section-label {
+  display: block;
+  margin-block-end: 10px;
+}
+
+.case-summary,
+.case-section,
+.case-main .other-projects {
+  margin-block-start: var(--site-content-gap);
+}
+
+.case-summary {
+  padding: var(--site-stack-gap);
+}
+
+.case-artwork {
+  margin-block-start: var(--site-stack-gap);
+}
+
+.case-section > p,
+.case-summary > p {
+  max-inline-size: 70ch;
+}
+
+.case-page .footer {
+  padding-block: var(--site-section-gap) var(--site-stack-gap);
+}
+
+@media (max-width: 767px) {
+  .header .header-nav {
+    right: var(--site-gutter);
+    max-width: calc(100vw - var(--site-gutter) * 2);
+  }
+
+  .header .header-nav a {
+    font-size: var(--site-type-label);
+  }
+
+  .case-sidebar {
+    margin-block-end: var(--site-stack-gap);
+  }
+}
+
+@media (max-width: 600px) {
+  .work > .project-card:last-child:nth-child(odd) {
+    max-inline-size: none;
+  }
+
+  .other-projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-footer-inner {
+    align-items: flex-start;
+  }
+
+  .home-footer-copyright {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .drift-statement {
+      inset-inline: var(--site-gutter);
+      padding-inline: 0;
+    }
+  }
+}
