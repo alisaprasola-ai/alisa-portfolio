@@ -333,7 +333,13 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+}
+
+.drift-world {
+  position: absolute;
+  inset: 0 0 auto;
   block-size: max(620px, 100svh);
+  transform-origin: 50% 45%;
 }
 
 .drift-copy {
@@ -365,13 +371,39 @@
   text-wrap: balance;
 }
 
-.drift-copy p {
-  max-inline-size: 36rem;
-  margin: clamp(14px, 2vw, 24px) auto 0;
-  color: #faf5fd;
-  font-size: clamp(15px, 1.43vw, 19px);
-  line-height: 1.5;
+.drift-statement {
+  --statement-top: clamp(104px, 16svh, 165px);
+  position: relative;
+  z-index: 3;
+  margin-block-start: max(620px, 100svh);
+  padding: clamp(46px, 7vw, 88px) 6%;
+  background: #243849;
+  color: #f4eff0;
+  text-align: center;
+}
+
+.drift-statement p {
+  max-inline-size: 1080px;
+  margin: 0 auto;
+  font-size: clamp(28px, 3.32vw, 56px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -.034em;
   text-wrap: balance;
+  text-shadow: 0 2px 24px #111b2de0;
+}
+
+.drift-statement strong {
+  color: #fff;
+  font-weight: 650;
+}
+
+.drift-sentence {
+  display: block;
+}
+
+.drift-sentence + .drift-sentence {
+  margin-block-start: .32em;
 }
 
 .drift-actions {
@@ -554,6 +586,15 @@
     display: none;
   }
 
+  .drift-statement {
+    --statement-top: clamp(70px, 13svh, 115px);
+  }
+
+  .drift-statement p {
+    font-size: clamp(24px, 6.25vw, 36px);
+    letter-spacing: -.033em;
+  }
+
   .drift-car {
     --road-depth: 29svh;
     inline-size: 112vw;
@@ -563,7 +604,7 @@
 @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
   @supports (animation-timeline: view()) and (animation-range: contain) {
     .drift-scene {
-      min-block-size: 260svh;
+      min-block-size: 340svh;
       view-timeline-name: --drift;
     }
 
@@ -571,6 +612,11 @@
       position: sticky;
       inset-block-start: 0;
       block-size: 100svh;
+    }
+
+    .drift-world {
+      block-size: 100%;
+      animation-name: drift-reframe;
     }
 
     .home-projects {
@@ -584,6 +630,33 @@
 
     .drift-copy:focus-within {
       animation: none;
+    }
+
+    .drift-statement {
+      position: absolute;
+      inset: var(--statement-top) 6% auto;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      animation-name: drift-statement-hold;
+    }
+
+    .drift-statement::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -42% -8% -22%;
+      background: radial-gradient(ellipse at 50% 45%, #142131d9, #1622319e 51%, transparent 77%);
+      pointer-events: none;
+    }
+
+    .drift-word {
+      display: inline-block;
+      animation: drift-word-focus auto cubic-bezier(.2, .67, .36, 1) both;
+      animation-timeline: --drift;
+      animation-range:
+        contain calc(56% + var(--word) * .46%)
+        contain calc(62% + var(--word) * .46%);
     }
 
     .drift-car {
@@ -613,6 +686,8 @@
     .drift-car,
     .drift-setting,
     .drift-close,
+    .drift-world,
+    .drift-statement,
     .drift-smoke,
     .drift-wheel::before,
     .drift-copy {
@@ -629,14 +704,14 @@
   0% {
     transform: translate(calc(-48% - 37vw), calc(-87% + .29 * var(--road-depth))) scale(.29) perspective(1300px) rotateY(3deg);
   }
-  22% {
+  14% {
     transform: translate(calc(-48% - 25vw), calc(-87% + .44 * var(--road-depth))) scale(.44) perspective(1300px) rotateY(3deg);
   }
-  43% {
+  27% {
     transform: translate(calc(-48% - 2vw), calc(-87% + .72 * var(--road-depth))) scale(.72) perspective(1300px) rotateY(-13deg);
     animation-timing-function: ease-out;
   }
-  58%, 100% {
+  37%, 100% {
     transform: translate(calc(-48% + 7vw), calc(-87% + .8 * var(--road-depth))) scale(.8) perspective(1300px) rotateY(0deg);
   }
 }
@@ -647,8 +722,8 @@
     transform: scaleX(var(--rim-ratio)) rotate(0turn) scaleX(calc(1 / var(--rim-ratio)));
     animation-timing-function: cubic-bezier(.25, .35, .56, 1);
   }
-  8%, 50% { opacity: 1; }
-  58%, 100% {
+  5%, 31% { opacity: 1; }
+  37%, 100% {
     opacity: 0;
     transform: scaleX(var(--rim-ratio)) rotate(3turn) scaleX(calc(1 / var(--rim-ratio)));
   }
@@ -656,24 +731,40 @@
 
 @keyframes drift-camera {
   0% { transform: scale(1); }
-  58%, 100% { transform: scale(1.055); }
+  37%, 100% { transform: scale(1.055); }
+}
+
+@keyframes drift-reframe {
+  0%, 46% { transform: none; }
+  84%, 100% { transform: translateY(7svh) scale(1.17); }
 }
 
 @keyframes drift-smoke {
-  0%, 29% { opacity: 0; transform: translate(27%, 5%) scale(.52); }
-  44% { opacity: .87; transform: translate(5%, 0) scale(.85); }
-  58% { opacity: .55; transform: translate(-9%, -5%) scale(1.1); }
-  68%, 100% { opacity: 0; transform: translate(-20%, -19%) scale(1.28); }
+  0%, 18% { opacity: 0; transform: translate(27%, 5%) scale(.52); }
+  28% { opacity: .87; transform: translate(5%, 0) scale(.85); }
+  37% { opacity: .55; transform: translate(-9%, -5%) scale(1.1); }
+  44%, 100% { opacity: 0; transform: translate(-20%, -19%) scale(1.28); }
 }
 
 @keyframes drift-portrait {
-  0%, 81% { opacity: 0; transform: scale(1.015); }
-  93% { opacity: 1; }
+  0%, 89% { opacity: 0; transform: scale(1.015); }
+  98% { opacity: 1; }
   100% { opacity: 1; transform: scale(1.09); }
 }
 
 @keyframes drift-copy-reveal {
-  0%, 57% { visibility: hidden; opacity: 0; filter: blur(7px); transform: translateY(16px); }
-  67%, 77% { visibility: visible; opacity: 1; filter: none; transform: none; }
-  84%, 100% { visibility: hidden; opacity: 0; filter: blur(4px); transform: translateY(-12px); }
+  0%, 37% { visibility: hidden; opacity: 0; filter: blur(7px); transform: translateY(16px); }
+  43%, 51% { visibility: visible; opacity: 1; filter: none; transform: none; }
+  56%, 100% { visibility: hidden; opacity: 0; filter: blur(4px); transform: translateY(-12px); }
+}
+
+@keyframes drift-statement-hold {
+  0%, 54% { visibility: hidden; opacity: 0; }
+  60%, 89% { visibility: visible; opacity: 1; }
+  96%, 100% { visibility: hidden; opacity: 0; }
+}
+
+@keyframes drift-word-focus {
+  from { opacity: 0; filter: blur(18px); transform: translateY(.55em) scale(.95); }
+  to { opacity: 1; filter: blur(0); transform: none; }
 }
