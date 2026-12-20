@@ -624,6 +624,7 @@
     }
 
     .drift-copy {
+      inset-block-start: clamp(54px, 6.5svh, 96px);
       animation-name: drift-copy-reveal;
     }
 
