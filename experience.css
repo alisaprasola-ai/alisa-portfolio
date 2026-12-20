@@ -97,14 +97,14 @@
 
 .drift-smoke {
   position: absolute;
-  inset: 44% auto auto 3%;
-  inline-size: min(85vw, 850px);
+  inset: 48% auto auto -22%;
+  inline-size: min(75vw, 800px);
   block-size: 37%;
   background:
-    radial-gradient(ellipse at 63% 68%, #ac9bb6a1 0, #b3a3ba5c 18%, transparent 47%),
-    radial-gradient(ellipse at 39% 62%, #a495b991 0, #b0a3b43d 30%, transparent 53%),
-    radial-gradient(ellipse at 75% 40%, #ded2e49e 0, #aaa0b342 23%, transparent 44%);
-  filter: blur(clamp(8px, 1.4vw, 24px));
+    radial-gradient(ellipse at 63% 68%, #c5b9cdcb 0, #b3a3ba73 16%, transparent 43%),
+    radial-gradient(ellipse at 39% 62%, #b6a8c09c 0, #b0a3b449 25%, transparent 53%),
+    radial-gradient(ellipse at 71% 45%, #ded2e4a8 0, #aaa0b34d 21%, transparent 43%);
+  filter: blur(clamp(7px, 1vw, 16px));
   opacity: 0;
 }
 
@@ -122,7 +122,8 @@
 
   .drift-smoke {
     inline-size: 125vw;
-    inset-inline-start: -30%;
+    inset-inline-start: -52%;
+    inset-block-start: 49%;
   }
 }
 
